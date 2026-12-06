@@ -144,6 +144,8 @@ def main():
                 print("notion write failed", row["ticker"], e.code, file=sys.stderr)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump({"updatedAt": stamp.isoformat(), "notion": bool(TOKEN), "items": items}, open(OUT, "w"), indent=1)
+    for it in items:
+        print(f"{it.get('ticker')!s:10} {it.get('status')!s:22} close={it.get('lastClose')} date={it.get('lastCloseDate')} vol={it.get('volRatio')} {it.get('error') or ''}")
     print(f"{len(items)} items, notion={'on' if TOKEN else 'off'}")
 
 
