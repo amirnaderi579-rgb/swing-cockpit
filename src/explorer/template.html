@@ -1,0 +1,74 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Setup Explorer</title>
+<style>%%CSS%%
+.wrap{padding:24px 28px 28px;max-width:1480px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:6px}
+h1{font-weight:300;font-size:28px;letter-spacing:-.01em;margin:6px 0 0}
+#sit{color:var(--t3);font-size:14px;margin:6px 0 16px;max-width:760px;line-height:1.5}
+.ctl{display:grid;grid-template-columns:auto auto auto auto;gap:10px 22px;align-items:end;margin-bottom:16px}
+.grp .lbl{font-size:11px;margin-bottom:7px}
+.grp .lbl b{color:var(--or);font-weight:600}
+.seg button{position:relative}
+.seg.q button.mp::after{content:"";position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--bl)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
+.chartc{padding:14px 8px 4px}
+svg{width:100%;height:auto;display:block}
+svg .m{font-family:var(--mono);letter-spacing:.1em;font-weight:600}
+svg .s{font-family:var(--sans);font-weight:500}
+.side{padding:20px 20px;display:flex;flex-direction:column;gap:14px}
+.sec .lbl{font-size:11px;margin-bottom:6px}
+.sec p{margin:0;font-size:14px;line-height:1.5;color:var(--t2)}
+.qb{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;border-radius:999px;padding:4px 10px;border:1px solid var(--border)}
+.q-vh{color:#222326;background:var(--or);border-color:var(--or)}
+.q-h{color:var(--or);border-color:rgba(242,140,56,.6);background:rgba(242,140,56,.1)}
+.q-m{color:var(--bl);border-color:rgba(127,178,208,.5)}
+.q-l{color:var(--t3);border-style:dashed}
+#qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qn{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--t3);text-transform:uppercase}
+.mp{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--bl);text-transform:uppercase}
+#qwhy{font-size:13px;color:var(--t3);margin:8px 0 4px;line-height:1.45}
+.cond{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:13px;color:var(--t3);border-bottom:1px solid var(--border)}
+.cond .box{flex:none;width:13px;height:13px;border-radius:4px;border:1px solid #4A4D53;margin-top:2px}
+.cond.on{color:var(--t1)}.cond.on .box{background:var(--bl);border-color:var(--bl)}
+.apcard{border:1px solid rgba(242,140,56,.45);border-radius:16px;padding:14px 14px 6px;background:linear-gradient(180deg,rgba(242,140,56,.08),rgba(242,140,56,0))}
+#aphead{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-weight:700;margin-bottom:8px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--border);font-size:13px;line-height:1.45}
+.kv .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-top:2px}
+.kv .v{color:var(--t1)}
+#inv b,#inv{font-size:13px;line-height:1.45;color:var(--t2)}#inv b{color:var(--t1);font-weight:600}
+.lower{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin-top:16px}
+.lower .card{padding:18px 20px}
+#rev{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+#rev li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--t2)}
+#rev .n{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--bl);color:var(--bl);font-family:var(--mono);font-size:11px;display:flex;align-items:center;justify-content:center}
+#alt{font-size:12.5px;line-height:1.45;color:var(--t3);border-left:2px solid #4A4D53;padding-left:10px;margin-top:12px}
+.mrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--t2);text-align:left}
+.mrow.act{color:var(--t1)}.mrow.act span:first-child::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:8px;vertical-align:1px}
+.mnote,.note{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#5E6168;text-transform:uppercase;line-height:1.6;margin-top:10px}
+#fusionnote{font-size:12.5px;color:var(--t3);line-height:1.45;border:1px dashed var(--border);border-radius:12px;padding:8px 10px}
+#play{font-family:var(--mono);font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:var(--or);border:1px solid rgba(242,140,56,.45);border-radius:999px;padding:7px 14px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.ctl{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<header><div><div class="lbl" id="rank"></div><h1 id="title"></h1></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span id="config" class="pill st-TRIGGERED"></span><span id="weekly" class="pill st-PASS"></span></div></header>
+<p id="sit"></p>
+<div class="ctl">
+<div class="grp"><div class="lbl">Setup</div><div class="seg">%%SETUPBTNS%%</div></div>
+<div class="grp"><div class="lbl"><b>1</b> · Method</div><div class="seg or"><button data-g="m" data-v="elliott">Elliott</button><button data-g="m" data-v="wyckoff">Wyckoff</button><button data-g="m" data-v="volume">Volume</button><button data-g="m" data-v="structure">Price Structure</button><button data-g="m" data-v="fusion">Fusion</button></div></div>
+<div class="grp"><div class="lbl"><b>2</b> · Setup Quality</div><div class="seg or q"><button data-g="q" data-v="vh">Very High</button><button data-g="q" data-v="h">High</button><button data-g="q" data-v="m">Medium</button><button data-g="q" data-v="l">Low</button></div></div>
+<div class="grp"><div class="lbl"><b>3</b> · Entry Approach</div><div class="seg or"><button data-g="a" data-v="aggr">Aggressive</button><button data-g="a" data-v="cons">Conservative</button></div></div>
+</div>
+<div class="grid">
+<div class="card chartc"><svg id="chart" viewBox="0 0 1000 560" role="img" aria-label="Setup Chart"></svg>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 10px 8px"><span class="note" style="margin:0">Schematic model · keine Marktdaten · Ideal Case der gewählten Qualität</span><button id="play">Replay</button></div></div>
+<div class="card side">
+<div class="sec"><div class="lbl">Most Probable Scenario · Ideal Case</div><p id="ideal"></p></div>
+<div id="fusionnote">Fusion ist eine Best-Case-Referenz, kein Pflichtfilter. Jede Methode funktioniert auch allein.</div>
+<div class="apcard"><div id="aphead"></div><div id="apbody"></div></div>
+<div class="sec"><div class="lbl">Invalidation</div><div id="inv"></div></div>
+<div class="sec"><div class="lbl">Target</div><p id="tgt" style="font-size:13px"></p></div>
+</div></div>
+<div class="lower">
+<div class="card"><div class="lbl">Trend Reversal Signal</div><ol id="rev"></ol><div id="alt"></div></div>
+<div class="card"><div class="lbl">Setup Quality · Warum?</div><div id="qhead" style="margin-top:10px"></div><div id="qwhy"></div><div id="qlist"></div></div>
+<div class="card"><div class="lbl">Method Quality Matrix</div><div id="matrix" style="margin-top:6px"></div><div class="mnote">Einschätzung je Methode (Most Probable), keine Trefferquote. Methoden müssen nicht gleichzeitig passen.</div></div>
+</div>
+</div><script>window.SETUPS=%%DATA%%;window.DEFAULT_SETUP=%%DEF%%;</script><script>%%JS%%</script></body></html>
