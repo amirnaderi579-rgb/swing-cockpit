@@ -23,6 +23,7 @@ jobs:
       - name: Fetch quotes and sync Notion
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          DEBUG: "1"
         run: python scripts/update.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

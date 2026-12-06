@@ -83,6 +83,8 @@ def yahoo(symbol):
     # drop the running (incomplete) daily bar: status uses completed daily closes only
     end = meta.get("currentTradingPeriod", {}).get("regular", {}).get("end")
     now = time.time()
+    if os.environ.get("DEBUG"):
+        print(symbol, "end", end, "now", int(now), [(b["t"], b["c"]) for b in bars[-3:]])
     complete = [b for b in bars if not (end and b["t"] >= end - 86400 and now < end)]
     return meta, bars, complete
 
