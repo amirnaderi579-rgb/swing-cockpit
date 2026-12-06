@@ -46,7 +46,7 @@ function draw(){
   // fib
   (me.fib||[]).forEach(f=>{const y=Y(f[0]);el("line",{x1:X(me.fibX||x0),x2:RX,y1:y,y2:y,stroke:"#7FB2D0","stroke-opacity":.35},svg);tx(svg,RX-4,y-4,f[1],{a:"end",f:"#7FB2D0",fs:10.5})});
   // hlines
-  (me.hlines||[]).forEach(h=>{const p=R(h[0],path),y=Y(p);el("line",{x1:X(h[1]),x2:X(Math.min(h[2],x1)),y1:y,y2:y,stroke:"#7FB2D0","stroke-opacity":.6,"stroke-dasharray":"7 4"},svg);tx(svg,X(h[1])+4,y-6,h[3],{f:"#7FB2D0",fs:10})});
+  (me.hlines||[]).forEach(h=>{const p=R(h[0],path),y=Y(p);el("line",{x1:X(h[1]),x2:X(Math.min(h[2],x1)),y1:y,y2:y,stroke:"#7FB2D0","stroke-opacity":.6,"stroke-dasharray":"7 4"},svg);(h[4]==="end"?tx(svg,X(Math.min(h[2],x1))-4,y-6,h[3],{a:"end",f:"#7FB2D0",fs:10}):tx(svg,X(h[1])+4,y-6,h[3],{f:"#7FB2D0",fs:10}))});
   (me.lines||[]).forEach(l=>{el("line",{x1:X(l[0]),y1:Y(l[1]),x2:X(l[2]),y2:Y(l[3]),stroke:"#7FB2D0","stroke-opacity":.7},svg)});
   // phases
   (me.phases||[]).forEach(p=>{const a=X(p[0]),b=X(Math.min(p[1],x1));el("line",{x1:a,x2:b,y1:cb+8,y2:cb+8,stroke:"#7FB2D0","stroke-opacity":.5},svg);el("line",{x1:a,x2:a,y1:cb+4,y2:cb+12,stroke:"#7FB2D0","stroke-opacity":.5},svg);tx(svg,(a+b)/2,cb+20,"PHASE "+p[2],{a:"middle",f:"#7FB2D0",fs:10})});
@@ -68,12 +68,12 @@ function draw(){
   S.forEach((s,i)=>{if(i>K)return;const h=s.v/vmax*VOLH,isE=enOK&&i===en.i,isV=volX.has(s.x);
     el("rect",{x:X(s.x)-bw/2,y:vb-h,width:bw,height:h,fill:isE?"#F28C38":isV?"#7FB2D0":"#FFFFFF","fill-opacity":isE?.85:isV?.8:.15,rx:1},svg)});
   tx(svg,PL,vb-VOLH-6,"VOLUME",{fs:10});
-  (me.vol||[]).forEach(v=>{const s=S.find(q=>q.x===v[0]);if(!s||S.indexOf(s)>K)return;const h=s.v/vmax*VOLH;tx(svg,X(s.x),vb-h-6,v[1],{a:"middle",f:"#7FB2D0",fs:10})});
+  let lastVX=-999,lift=0;(me.vol||[]).forEach(v=>{const s=S.find(q=>q.x===v[0]);if(!s||S.indexOf(s)>K)return;const h=s.v/vmax*VOLH,xx=X(s.x);lift=(xx-lastVX<90&&!lift)?13:0;lastVX=xx;tx(svg,xx,vb-h-6-lift,v[1],{a:"middle",f:"#7FB2D0",fs:10})});
   // price
   let d="";S.forEach((s,i)=>{if(i>K)return;d+=(i?"L":"M")+X(s.x).toFixed(1)+" "+Y(s.c).toFixed(1)});
   el("path",{d,fill:"none",stroke:"#E6E6E6","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},svg);
   // labels
-  (me.labels||[]).forEach(w=>{const s=S.find(q=>q.x===w[0]);if(!s||S.indexOf(s)>K)return;const up=w[2]==="u",big=/^[0-5a-c]$|^\d/.test(w[1]);
+  (me.labels||[]).forEach(w=>{const s=S.find(q=>q.x===w[0]);if(!s||S.indexOf(s)>K)return;const up=w[2]==="u",big=/^([0-5a-cA-C]|i{1,3}|iv|v)( ·|$)|^\d/.test(w[1]);
     tx(svg,X(s.x),Y(s.c)+(up?-12:21),w[1],{a:"middle",c:big?"s":"m",f:big?"#F2F2F2":"#7FB2D0",fs:big?14:10.5})});
   // entry marker
   if(enOK){const cx=X(en.x),cy=Y(en.p);el("circle",{cx,cy,r:30,fill:"url(#g)"},svg);
