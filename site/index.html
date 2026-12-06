@@ -47,10 +47,10 @@ svg{display:block;width:100%;height:110px;margin:6px 0 14px}
 .bar i{display:block;height:100%;width:0;background:var(--t3);border-radius:4px;transition:width .8s cubic-bezier(.2,.7,.2,1),background .3s}
 .APPROACHING .bar i,.FORMING .bar i{background:var(--bl)}.TRIGGERED .bar i{background:var(--or)}
 .proxrow{display:flex;justify-content:space-between}
-.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid var(--border);padding-top:14px}
-.lv div{font-family:var(--mono);font-size:13px;color:var(--t2);font-variant-numeric:tabular-nums}.lv .lbl{font-size:10px;margin-bottom:4px}
+.lv{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:8px;border-top:1px solid var(--border);padding-top:14px}
+.lv div{white-space:nowrap;font-family:var(--mono);font-size:13px;color:var(--t2);font-variant-numeric:tabular-nums}.lv .lbl{font-size:10px;margin-bottom:4px}
 .lv .bz{color:var(--or)}
-.foot{display:flex;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#5E6168;text-transform:uppercase}
+.foot{display:flex;gap:12px;white-space:nowrap;justify-content:space-between;margin-top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#5E6168;text-transform:uppercase}
 .empty{padding:60px;text-align:center;color:var(--t3)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:760px){.sum{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px}.grid{grid-template-columns:1fr}}
@@ -61,7 +61,7 @@ svg{display:block;width:100%;height:110px;margin:6px 0 14px}
 <div class="grid" id="grid"><div class="empty lbl">Lade Daten …</div></div>
 </div>
 <script>
-const ORDER=["TRIGGERED","FORMING","APPROACHING","WATCHLIST","INVALIDATED"];
+const ORDER=["TRIGGERED","FORMING","APPROACHING","WATCHLIST","INVALIDATED"],SORT=[...ORDER.slice(0,4),"STALE","MISSING","INVALIDATED"];
 const NAME={TRIGGERED:"Entry Triggered",FORMING:"Setup Forming",APPROACHING:"Approaching Buy Zone",WATCHLIST:"Watchlist",INVALIDATED:"Invalidated",MISSING:"Data Missing",STALE:"Stale Data"};
 const KEY=s=>({"ENTRY TRIGGERED":"TRIGGERED","SETUP FORMING":"FORMING","APPROACHING BUY ZONE":"APPROACHING","WATCHLIST":"WATCHLIST","INVALIDATED":"INVALIDATED","DATA MISSING":"MISSING","STALE DATA":"STALE"}[s]||"MISSING");
 let DATA=null; const live={};
@@ -84,7 +84,7 @@ function prox(it,p){ // distance from price to top of buy zone, 0..20 % mapped t
   if(p==null||it.zh==null||it.zl==null)return{w:0,t:"Levels fehlen"};
   if(p>it.zh){const d=(p-it.zh)/it.zh*100;return{w:Math.max(4,100-d*5),t:f(d,1)+" % über Buy Zone"}}
   if(p>=it.zl)return{w:100,t:"In der Buy Zone"};
-  return{w:100,t:f((it.zl-p)/it.zl*100,1)+" % unter Buy Zone"};
+  return{w:0,t:f((it.zl-p)/it.zl*100,1)+" % unter Buy Zone"};
 }
 function card(it,i){
   const k=KEY(it.status), p=live[it.symbol]?.p??it.price, d=dec(p);
@@ -94,13 +94,13 @@ function card(it,i){
   ${spark(it)}
   <div class="prox"><div class="proxrow"><span class="lbl">Distance to Buy Zone</span><span class="lbl" data-prox="${it.symbol}">${pr.t}</span></div><div class="bar"><i style="width:${pr.w}%" data-bar="${it.symbol}"></i></div></div>
   <div class="lv"><div><div class="lbl">Buy Zone</div><span class="bz">${it.zl==null?"–":f(it.zl,dec(it.zl))+"–"+f(it.zh,dec(it.zh))}</span></div><div><div class="lbl">Trigger</div>${f(it.trg,dec(it.trg))}</div><div><div class="lbl">Invalidation</div>${f(it.inv,dec(it.inv))}</div><div><div class="lbl">Target 1</div>${f(it.t1,dec(it.t1))}</div></div>
-  <div class="foot"><span>${it.error?it.error:(live[it.symbol]?"Price live · Binance":"Price delayed · Yahoo")}</span><span>Daily close ${it.lastCloseDate||"–"}${it.volRatio!=null?" · Vol ×"+f(it.volRatio,2):""}</span></div></article>`;
+  <div class="foot"><span>${it.error?it.error:(live[it.symbol]?"Live · Binance":"Delayed · Yahoo")}</span><span>Close ${it.lastCloseDate?it.lastCloseDate.slice(8,10)+"."+it.lastCloseDate.slice(5,7)+".":"–"}${it.volRatio!=null?" · Vol ×"+f(it.volRatio,2):""}</span></div></article>`;
 }
 function render(){
   if(!DATA)return; const items=DATA.items||[];
   const cnt={};items.forEach(it=>{const k=KEY(it.status);cnt[k]=(cnt[k]||0)+1});
-  document.getElementById("sum").innerHTML=ORDER.map(k=>`<div class="${k==="TRIGGERED"&&cnt[k]?"hot":""}"><span class="lbl">${NAME[k]}</span><b>${cnt[k]||0}</b></div>`).join("");
-  const sorted=[...items].sort((a,b)=>ORDER.indexOf(KEY(a.status))-ORDER.indexOf(KEY(b.status)));
+  document.getElementById("sum").innerHTML=ORDER.map(k=>`<div class="${k==="TRIGGERED"&&cnt[k]?"hot":""}"><span class="lbl">${{TRIGGERED:"Triggered",FORMING:"Forming",APPROACHING:"Approaching",WATCHLIST:"Watchlist",INVALIDATED:"Invalidated"}[k]}</span><b>${cnt[k]||0}</b></div>`).join("");
+  const sorted=[...items].sort((a,b)=>SORT.indexOf(KEY(a.status))-SORT.indexOf(KEY(b.status)));
   document.getElementById("grid").innerHTML=sorted.length?sorted.map(card).join(""):'<div class="empty lbl">Keine Einträge in der Watchlist</div>';
   const t=new Date(DATA.updatedAt);
   document.querySelector("#tDelay span:last-child").textContent="Delayed · Yahoo · "+t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+(DATA.notion?" · Notion sync":" · ohne Notion-Levels");
