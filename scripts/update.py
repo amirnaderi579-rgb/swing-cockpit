@@ -131,6 +131,9 @@ def main():
         last = done[-1] if done else None
         prior = done[-21:-1]
         vol_ratio = round(last["v"] / (sum(b["v"] for b in prior) / len(prior)), 2) if last and prior and sum(b["v"] for b in prior) else None
+        if row["symbol"].endswith("=F"):
+            # futures volume jumps at contract rolls (e.g. Silver 27x) -> not comparable, leave empty
+            vol_ratio = None
         tested = bool(row.get("tested"))
         if last and None not in (row.get("zh"), row.get("inv")) and row["inv"] <= last["l"] <= row["zh"]:
             tested = True
@@ -148,8 +151,7 @@ def main():
                      "Price Updated": {"date": {"start": stamp.isoformat()}},
                      "Price Source": {"select": {"name": "Auto delayed"}},
                      "Zone Tested": {"checkbox": tested}}
-            if vol_ratio is not None:
-                props["Volume vs Avg"] = {"number": vol_ratio}
+            props["Volume vs Avg"] = {"number": vol_ratio}
             try:
                 notion(f"pages/{row['id']}", {"properties": props}, method="PATCH")
             except urllib.error.HTTPError as e:
