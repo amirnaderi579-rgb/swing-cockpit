@@ -11,7 +11,7 @@ Signal-Regeln (identisch zur Notion-Formel `Signal`):
 | Status | Bedingung |
 |---|---|
 | INVALIDATED | Daily Close < Invalidation |
-| ENTRY TRIGGERED | Zone Tested + Weekly Filter OK + Daily Close > Trigger Level + Close ≥ Buy Zone Low |
+| ENTRY TRIGGERED | Zone Tested + Weekly Filter OK + Daily Close > Confirmation (Close über) + Close ≥ Buy Zone Low |
 | SETUP FORMING | Close in der Buy Zone |
 | APPROACHING BUY ZONE | Close 0–5 % über der Buy Zone |
 | WATCHLIST | sonst |

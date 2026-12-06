@@ -63,7 +63,7 @@ def read_watchlist():
         for p in r["results"]:
             rows.append({
                 "id": p["id"], "ticker": prop(p, "Ticker"), "symbol": prop(p, "Symbol"), "asset": prop(p, "Asset"),
-                "zl": prop(p, "Buy Zone Low"), "zh": prop(p, "Buy Zone High"), "trg": prop(p, "Trigger Level"),
+                "zl": prop(p, "Buy Zone Low"), "zh": prop(p, "Buy Zone High"), "trg": prop(p, "Confirmation (Close über)"),
                 "inv": prop(p, "Invalidation"), "t1": prop(p, "Target 1"), "t2": prop(p, "Target 2"),
                 "weekly": prop(p, "Weekly Filter OK"), "tested": prop(p, "Zone Tested"), "notes": prop(p, "Notes"),
             })
