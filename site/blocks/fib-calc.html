@@ -1,0 +1,94 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fibonacci Calculator</title><style>:root{--bg:#222326;--card:#25262A;--border:#2E3034;--warm:#3A2E25;--cool:#1E2431;--t1:#F2F2F2;--t2:#E6E6E6;--t3:#8A8D93;--or:#F28C38;--bl:#7FB2D0;
+--sans:Inter,"SF Pro Display",-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 420px at 92% -10%,var(--warm),transparent 70%),radial-gradient(800px 420px at -5% 110%,var(--cool),transparent 70%),var(--bg);min-height:100vh}
+.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;background:rgba(0,0,0,.12)}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3);padding:7px 12px;border-radius:999px;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:#2E3034;color:var(--t1)}
+.seg.or button[aria-pressed=true]{background:rgba(242,140,56,.14);color:var(--or)}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3);border:1px solid var(--border);border-radius:999px;padding:6px 11px;transition:all .25s}
+.chip[aria-pressed=true]{color:var(--t1);border-color:#4A4D53}
+.chip[aria-pressed=true] i{background:var(--bl)}
+.chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4A4D53;margin-right:7px;vertical-align:1px;transition:background .25s}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;border-radius:999px;padding:7px 14px;border:1px solid var(--border);color:var(--t3);transition:all .3s}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;position:relative}
+.st-WATCHLIST{color:var(--t3)}
+.st-APPROACHING{color:var(--bl);border-color:rgba(127,178,208,.35)}
+.st-FORMING{color:var(--bl);border-color:rgba(127,178,208,.6);background:rgba(127,178,208,.08)}
+.st-TRIGGERED{color:var(--or);border-color:rgba(242,140,56,.6);background:rgba(242,140,56,.1);box-shadow:0 0 24px rgba(242,140,56,.18)}
+.st-TRIGGERED .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--or);animation:ring 2.4s ease-out infinite}
+.st-INVALIDATED{color:var(--t3);text-decoration:line-through;border-style:dashed}
+.st-PASS{color:var(--bl);border-color:rgba(127,178,208,.45)}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes pulse{0%{r:6;opacity:.55}100%{r:22;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wrap{padding:28px 32px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-weight:300;font-size:26px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:16px}
+.in{padding:22px 22px}
+.f{margin-bottom:14px}
+.f label{display:block;margin-bottom:6px}
+.f input{width:100%;background:#1E1F22;border:1px solid var(--border);border-radius:12px;color:var(--t1);font-family:var(--mono);font-size:15px;padding:10px 12px;outline:none;transition:border-color .25s}
+.f input:focus{border-color:#4A4D53}
+.hint{font-size:12px;color:var(--t3);line-height:1.5;margin-top:4px}
+.out{padding:18px 22px;position:relative}
+svg{display:block;width:100%;height:auto}
+.tbl{display:grid;grid-template-columns:90px 1fr 1fr;gap:8px 14px;margin-top:6px;font-family:var(--mono);font-size:13px;color:var(--t2)}
+.tbl .z{color:var(--or)}
+.note{margin-top:16px;font-size:12px;color:var(--t3);line-height:1.5}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="hd"><div><div class="lbl">Knowledge Hub · Fibonacci</div><h1>Fibonacci Calculator</h1></div>
+<div class="seg or" id="mode"><button data-m="w2" aria-pressed="true">Wave 2</button><button data-m="w4" aria-pressed="false">Wave 4</button><button data-m="c" aria-pressed="false">Wave C</button><button data-m="t" aria-pressed="false">Targets</button></div></div>
+<div class="grid"><div class="card in" id="inp"></div><div class="card out"><svg id="sv" viewBox="0 0 640 340"></svg><div class="tbl" id="tbl"></div></div></div>
+<div class="note" id="note"></div>
+</div><script>
+const M={
+ w2:{f:[["a","Start Wave 1 (Low)"],["b","Ende Wave 1 (High)"]],lv:[[.382,"38,2 %"],[.5,"50 %"],[.618,"61,8 %"],[.786,"78,6 %"],[1,"100 % · Invalidation"]],zone:[.5,.618],kind:"ret",
+  note:"Buy Zone Wave 2: 50–61,8 % von Wave 1 (Frost/Prechter: scharfe Korrekturen). Unter dem Start von Wave 1 ist der Count ungültig."},
+ w4:{f:[["a","Start Wave 3 (Low)"],["b","Ende Wave 3 (High)"]],lv:[[.236,"23,6 %"],[.382,"38,2 %"],[.5,"50 %"],[.618,"61,8 %"]],zone:[.382,.5],kind:"ret",
+  note:"Buy Zone Wave 4: 38,2–50 % von Wave 3 (F/P: oft ~38,2 %, Handbook 23,6–38,2 %). Wave 4 darf nicht ins Gebiet von Wave 1 laufen: Ende Wave 1 eintragen und prüfen."},
+ c:{f:[["a","Start Wave A (High)"],["b","Ende Wave A (Low)"],["c","Ende Wave B (High)"]],lv:[[.618,"C = 0,618 A"],[1,"C = A"],[1.272,"C = 1,272 A"],[1.618,"C = 1,618 A"]],zone:[1,1.272],kind:"proj",
+  note:"Buy Zone Wave C: C = 100–127 % von A, gemessen ab Ende B. Am stärksten, wenn die Zone mit 50–61,8 % des vorherigen Impulses zusammenfällt (Cluster)."},
+ t:{f:[["a","Start Wave 1 (Low)"],["b","Ende Wave 1 (High)"],["c","Ende Wave 2 (Low)"]],lv:[[1,"W3 = 1,0 × W1"],[1.618,"W3 = 1,618 × W1"],[2.618,"W3 = 2,618 × W1"]],zone:null,kind:"up",
+  note:"Targets Wave 3: projiziert ab Ende Wave 2. 1,618 × W1 ist das typische Ziel, 2,618 bei starker Extension. Target = Off-White, keine Kaufzone."}};
+const EX={w2:{a:100,b:200},w4:{a:120,b:260},c:{a:200,b:150,c:180},t:{a:100,b:200,c:140}};
+let m="w2",V=JSON.parse(localStorage.getItem("fibV")||"null")||JSON.parse(JSON.stringify(EX));
+const fmt=x=>isFinite(x)?(Math.abs(x)>=1000?x.toLocaleString("de-DE",{maximumFractionDigits:0}):x.toLocaleString("de-DE",{maximumFractionDigits:Math.abs(x)<10?4:2})):"–";
+function inputs(){const c=M[m];document.getElementById("inp").innerHTML=c.f.map(([k,l])=>`<div class="f"><label class="lbl" for="${k}">${l}</label><input id="${k}" inputmode="decimal" value="${V[m][k]??""}"></div>`).join("")+`<div class="hint">Eigene Kurse eintragen (Komma oder Punkt). Startwerte sind Beispielzahlen, keine Marktdaten. Werte bleiben lokal gespeichert.</div>`}
+function calc(){const c=M[m],v=V[m],a=+v.a,b=+v.b,cc=+v.c,L=[];
+ if(c.kind==="ret")c.lv.forEach(([r,n])=>L.push([r,n,b-(b-a)*r]));
+ else if(c.kind==="proj")c.lv.forEach(([r,n])=>L.push([r,n,cc-(a-b)*r]));
+ else c.lv.forEach(([r,n])=>L.push([r,n,cc+(b-a)*r]));return L}
+function draw(){const c=M[m],v=V[m],L=calc(),a=+v.a,b=+v.b,cc=+v.c;
+ const pts=c.kind==="ret"?[a,b]:[a,b,cc];const all=pts.concat(L.map(x=>x[2])).filter(isFinite);
+ if(all.length<2){document.getElementById("sv").innerHTML="";document.getElementById("tbl").innerHTML='<div class="lbl" style="grid-column:1/-1">Werte fehlen</div>';return}
+ let lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;const Y=p=>16+(hi-p)/(hi-lo)*308;
+ let s="";const X0=40,X1=430;
+ // zone
+ if(c.zone){const z=L.filter(x=>x[0]===c.zone[0]||x[0]===c.zone[1]).map(x=>x[2]);if(z.length===2){const y1=Y(Math.max(...z)),y2=Y(Math.min(...z));
+  s+=`<rect x="${X0}" y="${y1}" width="${X1-X0}" height="${y2-y1}" fill="rgba(242,140,56,.14)" stroke="rgba(242,140,56,.55)" rx="6"><animate attributeName="opacity" values=".75;1;.75" dur="3s" repeatCount="indefinite"/></rect>`;
+  s+=`<rect x="${X0+10}" y="${y1+8}" width="86" height="22" rx="11" fill="rgba(242,140,56,.16)" stroke="rgba(242,140,56,.6)"/><text x="${X0+53}" y="${y1+23}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" letter-spacing="1.4" font-weight="600" fill="#F28C38">BUY ZONE</text>`}}
+ L.forEach(([r,n,p])=>{const y=Y(p),inv=/Invalidation/.test(n),tg=c.kind==="up";const col=tg?"#E6E6E6":inv?"#8A8D93":"#7FB2D0";
+  s+=`<line x1="${X0}" x2="${X1}" y1="${y}" y2="${y}" stroke="${col}" stroke-opacity="${tg?.7:.55}" stroke-dasharray="${inv?"2 5":tg?"6 5":"0"}"/><text x="${X1+10}" y="${y+4}" font-family="JetBrains Mono,monospace" font-size="11" fill="${col}">${n}</text><text x="${X1+10}" y="${y+18}" font-family="JetBrains Mono,monospace" font-size="11" fill="#8A8D93">${fmt(p)}</text>`});
+ // path
+ let P;if(c.kind==="ret"){const e=L.find(x=>x[0]===c.zone[1]);P=[[X0+10,a],[X0+170,b],[X0+300,e?e[2]:a]]}
+ else if(c.kind==="proj"){const e=L.find(x=>x[0]===1);P=[[X0+10,a],[X0+120,b],[X0+200,cc],[X0+330,e[2]]]}
+ else{const e=L.find(x=>x[0]===1.618);P=[[X0+10,a],[X0+100,b],[X0+170,cc],[X0+360,e[2]]]}
+ const lbls=m==="w2"?["0","1","2?"]:m==="w4"?["2","3","4?"]:m==="c"?["","A","B","C?"]:["0","1","2","3?"];
+ s+=`<polyline points="${P.map(q=>q[0]+","+Y(q[1])).join(" ")}" fill="none" stroke="#E6E6E6" stroke-width="2" stroke-linejoin="round"/>`;
+ P.forEach((q,i)=>{const last=i===P.length-1;s+=`<circle cx="${q[0]}" cy="${Y(q[1])}" r="${last?5:3}" fill="${last&&m!=="t"?"#F28C38":"#E6E6E6"}"/>`+(lbls[i]?`<text x="${q[0]}" y="${Y(q[1])+(i%2?-12:20)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#7FB2D0">${lbls[i]}</text>`:"")});
+ document.getElementById("sv").innerHTML=s;
+ document.getElementById("tbl").innerHTML=`<div class="lbl">Level</div><div class="lbl">Ratio</div><div class="lbl">Preis</div>`+L.map(([r,n,p])=>{const z=c.zone&&r>=c.zone[0]&&r<=c.zone[1];return`<div class="${z?"z":""}">${r}</div><div class="${z?"z":""}">${n}</div><div class="${z?"z":""}">${fmt(p)}</div>`}).join("");
+ document.getElementById("note").textContent=c.note+" Fibonacci bestätigt die Zählung, ersetzt sie nicht: erst die Form, dann die Ratios."}
+document.addEventListener("input",e=>{if(e.target.tagName==="INPUT"){V[m][e.target.id]=e.target.value.replace(",",".");localStorage.setItem("fibV",JSON.stringify(V));draw()}});
+document.addEventListener("click",e=>{const b=e.target.closest("#mode button");if(b){m=b.dataset.m;document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed",x===b));inputs();draw()}});
+if(M[location.hash.slice(1)]){m=location.hash.slice(1);document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===m))}
+inputs();draw();
+</script></body></html>
