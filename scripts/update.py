@@ -107,7 +107,17 @@ def signal(row, close, updated_ok=True):
 
 
 def main():
-    rows = read_watchlist() if TOKEN else [dict(r) for r in FALLBACK]
+    notion_state = "off"
+    rows = [dict(r) for r in FALLBACK]
+    if TOKEN:
+        try:
+            rows = read_watchlist(); notion_state = "on"
+        except urllib.error.HTTPError as e:
+            # 404 = integration not connected to the Watchlist page, 401 = token wrong
+            notion_state = f"error {e.code}"
+            print(f"NOTION READ FAILED: HTTP {e.code}. 404 = Integration nicht mit der Seite verbunden, 401 = Token falsch. "
+                  "Fallback auf Symbol-Liste ohne Levels.", file=sys.stderr)
+    write_back = notion_state == "on"
     stamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     items = []
     for row in rows:
@@ -133,7 +143,7 @@ def main():
             source="Yahoo Finance · delayed",
         )
         items.append(item)
-        if TOKEN and row.get("id") and last:
+        if write_back and row.get("id") and last:
             props = {"Last Close": {"number": round(last["c"], 6)},
                      "Price Updated": {"date": {"start": stamp.isoformat()}},
                      "Price Source": {"select": {"name": "Auto delayed"}},
@@ -145,10 +155,10 @@ def main():
             except urllib.error.HTTPError as e:
                 print("notion write failed", row["ticker"], e.code, file=sys.stderr)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump({"updatedAt": stamp.isoformat(), "notion": bool(TOKEN), "items": items}, open(OUT, "w"), indent=1)
+    json.dump({"updatedAt": stamp.isoformat(), "notion": notion_state, "items": items}, open(OUT, "w"), indent=1)
     for it in items:
         print(f"{it.get('ticker')!s:10} {it.get('status')!s:22} close={it.get('lastClose')} date={it.get('lastCloseDate')} vol={it.get('volRatio')} {it.get('error') or ''}")
-    print(f"{len(items)} items, notion={'on' if TOKEN else 'off'}")
+    print(f"{len(items)} items, notion={notion_state}")
 
 
 if __name__ == "__main__":

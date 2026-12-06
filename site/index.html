@@ -103,7 +103,7 @@ function render(){
   const sorted=[...items].sort((a,b)=>SORT.indexOf(KEY(a.status))-SORT.indexOf(KEY(b.status)));
   document.getElementById("grid").innerHTML=sorted.length?sorted.map(card).join(""):'<div class="empty lbl">Keine Einträge in der Watchlist</div>';
   const t=new Date(DATA.updatedAt);
-  document.querySelector("#tDelay span:last-child").textContent="Delayed · Yahoo · "+t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+(DATA.notion?" · Notion sync":" · ohne Notion-Levels");
+  document.querySelector("#tDelay span:last-child").textContent="Delayed · Yahoo · "+t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+(DATA.notion==="on"||DATA.notion===true?" · Notion sync":" · ohne Notion-Levels");
 }
 async function load(){try{const r=await fetch("data/quotes.json?"+Date.now());DATA=await r.json();render()}catch(e){document.querySelector("#tDelay span:last-child").textContent="Daten nicht erreichbar"}}
 function connect(){
