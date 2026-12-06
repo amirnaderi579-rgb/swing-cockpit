@@ -1,0 +1,188 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Breakout Retest (BU / LPS)</title>
+<style>:root{--bg:#222326;--card:#25262A;--border:#2E3034;--warm:#3A2E25;--cool:#1E2431;--t1:#F2F2F2;--t2:#E6E6E6;--t3:#8A8D93;--or:#F28C38;--bl:#7FB2D0;
+--sans:Inter,"SF Pro Display",-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 420px at 92% -10%,var(--warm),transparent 70%),radial-gradient(800px 420px at -5% 110%,var(--cool),transparent 70%),var(--bg);min-height:100vh}
+.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;background:rgba(0,0,0,.12)}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3);padding:7px 12px;border-radius:999px;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:#2E3034;color:var(--t1)}
+.seg.or button[aria-pressed=true]{background:rgba(242,140,56,.14);color:var(--or)}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3);border:1px solid var(--border);border-radius:999px;padding:6px 11px;transition:all .25s}
+.chip[aria-pressed=true]{color:var(--t1);border-color:#4A4D53}
+.chip[aria-pressed=true] i{background:var(--bl)}
+.chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4A4D53;margin-right:7px;vertical-align:1px;transition:background .25s}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;border-radius:999px;padding:7px 14px;border:1px solid var(--border);color:var(--t3);transition:all .3s}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;position:relative}
+.st-WATCHLIST{color:var(--t3)}
+.st-APPROACHING{color:var(--bl);border-color:rgba(127,178,208,.35)}
+.st-FORMING{color:var(--bl);border-color:rgba(127,178,208,.6);background:rgba(127,178,208,.08)}
+.st-TRIGGERED{color:var(--or);border-color:rgba(242,140,56,.6);background:rgba(242,140,56,.1);box-shadow:0 0 24px rgba(242,140,56,.18)}
+.st-TRIGGERED .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--or);animation:ring 2.4s ease-out infinite}
+.st-INVALIDATED{color:var(--t3);text-decoration:line-through;border-style:dashed}
+.st-PASS{color:var(--bl);border-color:rgba(127,178,208,.45)}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes pulse{0%{r:6;opacity:.55}100%{r:22;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wrap{padding:28px 32px 32px;max-width:1480px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:22px}
+h1{font-weight:300;font-size:30px;letter-spacing:-.01em;margin:8px 0 0;color:var(--t1)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:18px}
+.ctl .sp{flex:1}
+#play{font-family:var(--mono);font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:var(--or);border:1px solid rgba(242,140,56,.45);border-radius:999px;padding:7px 14px;transition:background .25s}
+#play:hover{background:rgba(242,140,56,.1)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.chartc{padding:16px 10px 6px}
+svg{width:100%;height:auto;display:block}
+svg .m{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:600}
+svg .s{font-family:var(--sans);font-weight:500}
+.side{padding:24px 22px;display:flex;flex-direction:column;gap:14px}
+.cond{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);transition:opacity .3s}
+.cond .box{flex:none;width:14px;height:14px;border-radius:4px;border:1px solid #4A4D53;margin-top:2px;transition:all .3s}
+.cond.on .box{background:var(--bl);border-color:var(--bl);box-shadow:0 0 10px rgba(127,178,208,.35)}
+.cond.on .lbl{color:var(--t1)}
+.cond.inv .box{background:repeating-linear-gradient(45deg,#8A8D93 0 2px,transparent 2px 4px);border-color:#8A8D93}
+.cond .sub{font-size:13px;color:var(--t3);margin-top:3px;line-height:1.4}
+#caption{font-size:14px;line-height:1.55;color:var(--t2);margin:6px 0 0}
+.note{margin-top:auto;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#5E6168;text-transform:uppercase;line-height:1.6}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.wrap{padding:18px}}
+</style></head><body><div class="wrap">
+<header><div><div class="lbl" id="rank"></div><h1 id="title"></h1></div><span id="status" class="pill"></span></header>
+<div class="ctl">
+<div class="seg or"><button data-g="scn" data-v="ideal">Ideal Entry</button><button data-g="scn" data-v="noconf">No Confirmation</button><button data-g="scn" data-v="invalid">Invalidated</button></div>
+<div class="seg"><button data-g="tf" data-v="weekly">Weekly</button><button data-g="tf" data-v="daily">Daily</button></div>
+<button class="chip" data-layer="waves"><i></i>Waves</button><button class="chip" data-layer="fib"><i></i>Fibonacci</button><button class="chip" data-layer="volume"><i></i>Volume</button><button class="chip" data-layer="wyckoff"><i></i>Wyckoff</button><button class="chip" data-layer="levels"><i></i>Levels</button>
+<span class="sp"></span><button id="play">Replay</button>
+</div>
+<div class="grid"><div class="card chartc"><svg id="chart" viewBox="0 0 1000 520" role="img" aria-label="Setup Chart"></svg></div>
+<div class="card side"><div class="lbl">Entry Conditions</div><div id="conds"></div><p id="caption"></p><div class="note">Schematic model · keine Marktdaten<br>Status-Logik = Watchlist-Formel</div></div></div>
+</div><script>window.CFG={"title":"Breakout Retest (BU / LPS)","rankText":"Setup 02 \u00b7 Rank 2 \u00b7 Odds very high \u00b7 Wyckoff + Volume","range":[44,90],"zone":[60,62.5],"invalidation":57,"trigger":64,"armAfter":62,"weeklyOK":true,"wyckoffDefault":true,"weeklyText":"Weekly Uptrend (HH / HL)","triggerText":"Daily Close \u00fcber dem Pullback-High (64)","invText":"Close tief zur\u00fcck in der Range: Upthrust statt Breakout.","targets":[{"p":70,"l":"T1 \u00b7 PRIOR HIGH"},{"p":80,"l":"T2 \u00b7 RANGE \u00d7 2"}],"fib":[{"p":59.9,"l":"38.2 %","x":37},{"p":57.75,"l":"50.0 %","x":37}],"lines":[[8,60,66,60],[8,50,56,50]],"base":[[0,70,1],[8,51.5,1.8],[13,59,1.1],[20,51,0.9],[27,58,0.8],[33,50.6,0.7],[37,48.6,0.6],[40,53,0.8],[46,58,0.9],[50,55,0.6],[54,60.5,1.2],[58,67,2.0],[62,65.8,0.8],[66,61.4,0.45],[69,62.4,0.4]],"scenarios":{"ideal":{"tail":[[72,64.6,1.7],[78,68,1.3],[86,74,1.2],[94,80,1.1],[100,84,1]],"text":"SOS bricht mit viel Volume \u00fcber die Creek. Der Retest (BU / LPS) kommt mit schmalen Kerzen und wenig Volume. Close \u00fcber dem Pullback-High: Entry Triggered."},"noconf":{"tail":[[72,62.2,0.5],[78,61,0.5],[84,62.4,0.45],[90,61.4,0.45],[100,62,0.45]],"text":"Der Retest h\u00e4lt \u00fcber der Creek, aber ohne Close \u00fcber dem Trigger. Setup Forming: warten."},"invalid":{"tail":[[72,60,1.3],[76,57.5,1.5],[82,54,1.4],[90,52,1.2],[100,51,1.1]],"text":"Der Kurs f\u00e4llt mit Volume zur\u00fcck tief in die Range: Upthrust. Alternate Scenario: Re-Distribution."}},"waves":[[58,"(1)","u"],[66,"(2)","d"],[100,"(3)","u","ideal"]],"wyckoff":{"phases":[[4,20,"A"],[20,35,"B"],[35,44,"C"],[44,66,"D"],[66,100,"E"]],"events":[[8,"SC","d"],[13,"AR","u"],[20,"ST","d"],[37,"SPRING","d"],[58,"SOS","u"],[66,"BU / LPS","d"]]},"weekly":{"points":[[0,20,1],[6,32,1.2],[9,27,0.7],[15,42,1.3],[18,36,0.7],[24,55,1.4],[27,48,0.7],[31,58,1]],"range":[14,64],"amp":0.4,"zoom":[26,33],"filter":"Weekly Filter \u00b7 Uptrend","waves":[[6,"HH","u"],[9,"HL","d"],[15,"HH","u"],[18,"HL","d"],[24,"HH","u"],[27,"HL","d"]],"text":"Weekly: Higher Highs und Higher Lows. Nur in diesem Umfeld werden Setups 1\u20134 auf dem Daily gesucht."}};</script><script>/* Swing Trade Cockpit · Interactive Setup Chart (schematic model, no market data) */
+(function(){
+const C=window.CFG, NS="http://www.w3.org/2000/svg";
+const $=s=>document.querySelector(s);
+const st={scn:"ideal",tf:"daily",layers:{waves:true,fib:true,volume:true,wyckoff:!!C.wyckoffDefault,levels:true},k:null,playing:false};
+const W=1000,H=520,PL=18,PR=168,PT=24,PB=26,VOLH=70;
+
+function noise(i,a){return a*(Math.sin(i*12.9898)*0.5+Math.sin(i*4.1+1.3)*0.35+Math.sin(i*1.7)*0.15)}
+function build(points,amp){ // points [x,price,vol]
+  const out=[];
+  for(let s=1;s<points.length;s++){
+    const [x0,y0]=points[s-1],[x1,y1,v]=points[s];
+    for(let x=x0+(s===1?0:1);x<=x1;x++){
+      const t=(x-x0)/(x1-x0||1); const anchor=(x===x0||x===x1);
+      out.push({x,c:y0+(y1-y0)*t+(anchor?0:noise(x,amp)),v:(v||1)*(0.85+0.3*Math.abs(Math.sin(x*2.3)))});
+    }
+  }
+  return out;
+}
+function series(){
+  if(st.tf==="weekly") return build(C.weekly.points,C.weekly.amp||0.5);
+  return build(C.base.concat(C.scenarios[st.scn].tail),C.amp||0.35);
+}
+function trigAt(x){const t=C.trigger; if(typeof t==="number")return t; return t.y1+(t.y2-t.y1)*(x-t.x1)/(t.x2-t.x1)}
+function evaluate(S,k){
+  // identical rule set to the Notion Watchlist formula
+  const zl=C.zone[0],zh=C.zone[1],inv=C.invalidation;let tested=false,trig=false,trigBar=null,invd=false,state="WATCHLIST";
+  for(let i=0;i<=k;i++){const p=S[i].c;
+    if(p<inv&&S[i].x>=C.armAfter){invd=true}
+    if(invd){state="INVALIDATED";continue}
+    if(S[i].x<C.armAfter){state="WATCHLIST";continue}
+    if(p<=zh&&p>=inv)tested=true;
+    if(!trig&&tested&&C.weeklyOK&&p>trigAt(S[i].x)&&p>=zl&&S[i].x>=C.armAfter){trig=true;trigBar=i}
+    if(trig)state="TRIGGERED";else if(p>=zl&&p<=zh)state="FORMING";else if(p>zh&&(p-zh)/zh<=0.05)state="APPROACHING";else state="WATCHLIST";
+  }
+  let volOK=false;
+  if(trigBar!==null){let a=0,n=0;for(let j=Math.max(0,trigBar-20);j<trigBar;j++){a+=S[j].v;n++}
+    let mx=0;for(let j=trigBar;j<=Math.min(k,trigBar+1);j++)mx=Math.max(mx,S[j].v);volOK=mx>1.2*(a/n)}
+  return {state,tested,trig,trigBar,invd,volOK};
+}
+const LABEL={WATCHLIST:"Watchlist",APPROACHING:"Approaching Buy Zone",FORMING:"Setup Forming",TRIGGERED:"Entry Triggered",INVALIDATED:"Invalidated"};
+
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,cls,anchor,fill){const e=el("text",{x,y,"text-anchor":anchor||"start",class:cls||"m",fill:fill||"#8A8D93"},p);e.textContent=s;return e}
+
+function draw(){
+  const S=series(), N=S.length, K=st.k===null?N-1:Math.min(st.k,N-1);
+  const svg=$("#chart"); svg.innerHTML="";
+  const defs=el("defs",{},svg);
+  defs.innerHTML='<radialGradient id="g"><stop offset="0" stop-color="#F28C38" stop-opacity=".45"/><stop offset="1" stop-color="#F28C38" stop-opacity="0"/></radialGradient><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8A8D93" stroke-opacity=".18" stroke-width="2"/></pattern>';
+  const R=st.tf==="weekly"?C.weekly.range:C.range;
+  const x0=S[0].x,x1=S[N-1].x+(st.tf==="weekly"?2:4);
+  const chartB=H-PB-(st.layers.volume?VOLH+10:0);
+  const X=x=>PL+(x-x0)/(x1-x0)*(W-PL-PR), Y=p=>PT+(R[1]-p)/(R[1]-R[0])*(chartB-PT);
+  // grid
+  for(let i=0;i<=5;i++){const y=PT+i*(chartB-PT)/5;el("line",{x1:PL,x2:W-PR,y1:y,y2:y,stroke:"#2E3034","stroke-width":1},svg)}
+  const ev=evaluate(S,K);
+  const daily=st.tf==="daily";
+  // zone + levels
+  if(daily&&st.layers.levels){
+    const zy1=Y(C.zone[1]),zy0=Y(C.zone[0]);
+    const zoneActive=ev.state==="FORMING"||ev.state==="TRIGGERED";
+    const z=el("rect",{x:PL,y:zy1,width:W-PL-PR,height:zy0-zy1,fill:"#F28C38","fill-opacity":zoneActive?.16:.08,stroke:"#F28C38","stroke-opacity":.35,"stroke-dasharray":"4 4",rx:4},svg);
+    if(zoneActive){z.innerHTML='<animate attributeName="fill-opacity" values=".10;.2;.10" dur="3.2s" repeatCount="indefinite"/>'}
+    const bz=el("g",{},svg);el("rect",{x:W-PR+8,y:(zy0+zy1)/2-11,width:96,height:22,rx:11,fill:"#F28C38"},bz);txt(bz,W-PR+56,(zy0+zy1)/2+4,"BUY ZONE","m","middle","#222326").setAttribute("font-weight","700");
+    // invalidation
+    const iy=Y(C.invalidation);el("rect",{x:PL,y:iy,width:W-PL-PR,height:Math.max(0,chartB-iy),fill:"url(#hatch)"},svg);
+    el("line",{x1:PL,x2:W-PR,y1:iy,y2:iy,stroke:"#8A8D93","stroke-dasharray":"2 5","stroke-width":1.2},svg);txt(svg,W-PR+8,iy+4,"INVALIDATION","m","start","#8A8D93");
+    if(C.stop){const sy=Y(C.stop.p);el("line",{x1:PL,x2:W-PR,y1:sy,y2:sy,stroke:"#8A8D93","stroke-opacity":.6,"stroke-dasharray":"6 4"},svg);txt(svg,W-PR+8,sy+4,C.stop.l||"STOP LOSS","m","start","#8A8D93")}
+    (C.targets||[]).forEach(t=>{const ty=Y(t.p);el("line",{x1:PL,x2:W-PR,y1:ty,y2:ty,stroke:"#E6E6E6","stroke-opacity":.5,"stroke-width":1},svg);txt(svg,W-PR+8,ty+4,t.l,"m","start","#E6E6E6")});
+    // trigger
+    if(typeof C.trigger==="number"){const ty=Y(C.trigger);el("line",{x1:X(C.armAfter),x2:W-PR,y1:ty,y2:ty,stroke:"#F28C38","stroke-opacity":.7,"stroke-dasharray":"5 5"},svg);txt(svg,W-PR+8,ty+4,"TRIGGER","m","start","#F28C38")}
+    else{const t=C.trigger;el("line",{x1:X(t.x1),x2:X(t.x2),y1:Y(t.y1),y2:Y(t.y2),stroke:"#F28C38","stroke-opacity":.7,"stroke-dasharray":"5 5"},svg);txt(svg,X(t.x2)+6,Y(t.y2)+4,t.l||"TRIGGER LINE","m","start","#F28C38")}
+  }
+  // structure lines (channels, wedge lines)
+  if(daily&&st.layers.waves)(C.lines||[]).forEach(l=>{el("line",{x1:X(l[0]),y1:Y(l[1]),x2:X(l[2]),y2:Y(l[3]),stroke:"#7FB2D0","stroke-opacity":.55,"stroke-width":1},svg)});
+  // fib
+  if(st.layers.fib){(st.tf==="weekly"?(C.weekly.fib||[]):(C.fib||[])).forEach(f=>{const y=Y(f.p);el("line",{x1:X(f.x||x0),x2:W-PR,y1:y,y2:y,stroke:"#7FB2D0","stroke-opacity":.35,"stroke-width":1},svg);txt(svg,X(f.x||x0)+4,y-5,f.l,"m","start","#7FB2D0").setAttribute("font-size","11")})}
+  // volume
+  if(st.layers.volume){const vb=H-PB, vmax=Math.max(...S.map(s=>s.v));const bw=Math.max(2,(W-PL-PR)/(x1-x0)*0.62);
+    S.forEach((s,i)=>{if(i>K)return;const h=s.v/vmax*VOLH;const hi=daily&&ev.trigBar!==null&&(i===ev.trigBar||i===ev.trigBar+1);
+      el("rect",{x:X(s.x)-bw/2,y:vb-h,width:bw,height:h,fill:hi?"#F28C38":"#FFFFFF","fill-opacity":hi?.75:.16,rx:1},svg)});
+    txt(svg,PL,H-PB-VOLH-2,"VOLUME","m","start","#8A8D93").setAttribute("font-size","10")}
+  // wyckoff
+  if(st.layers.wyckoff){const src=daily?C.wyckoff:C.weekly.wyckoff;if(src){
+    (src.phases||[]).forEach(p=>{const xa=X(p[0]),xb=X(p[1]);el("line",{x1:xa,x2:xb,y1:chartB+6,y2:chartB+6,stroke:"#7FB2D0","stroke-opacity":.5},svg);el("line",{x1:xa,x2:xa,y1:chartB+2,y2:chartB+10,stroke:"#7FB2D0","stroke-opacity":.5},svg);txt(svg,(xa+xb)/2,chartB+18,"PHASE "+p[2],"m","middle","#7FB2D0").setAttribute("font-size","10")});
+    (src.events||[]).forEach(e=>{const s=S.find(q=>q.x===e[0]);if(!s||S.indexOf(s)>K)return;if(e[3]&&e[3]!==st.scn)return;const up=e[2]==="u";const y=Y(s.c)+(up?-30:38);txt(svg,X(s.x),y,e[1],"m","middle","#7FB2D0").setAttribute("font-size","11")})}}
+  // price line
+  let d="";S.forEach((s,i)=>{if(i>K)return;d+=(i?"L":"M")+X(s.x).toFixed(1)+" "+Y(s.c).toFixed(1)});
+  el("path",{d,fill:"none",stroke:"#E6E6E6","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round",opacity:ev.invd&&daily?.55:1},svg);
+  // waves
+  if(st.layers.waves){(daily?C.waves:C.weekly.waves||[]).forEach(w=>{if(w[3]&&w[3]!==st.scn)return;const s=S.find(q=>q.x===w[0]);if(!s||S.indexOf(s)>K)return;const up=w[2]==="u";
+    txt(svg,X(s.x),Y(s.c)+(up?-12:20),w[1],"s","middle","#F2F2F2").setAttribute("font-size","13")})}
+  // weekly overlay
+  if(!daily){const z=C.weekly.zoom;el("rect",{x:X(z[0]),y:PT,width:X(z[1])-X(z[0]),height:chartB-PT,fill:"#7FB2D0","fill-opacity":.05,stroke:"#7FB2D0","stroke-opacity":.35,"stroke-dasharray":"4 4",rx:8},svg);txt(svg,X(z[0])+8,PT+16,"DAILY · ENTRY","m","start","#7FB2D0").setAttribute("font-size","11")}
+  // entry marker
+  if(daily&&ev.trig&&!ev.invd){const s=S[ev.trigBar];const cx=X(s.x),cy=Y(s.c);
+    el("line",{x1:cx,x2:W-PR,y1:cy,y2:cy,stroke:"#F28C38","stroke-dasharray":"3 4","stroke-opacity":.9},svg);
+    el("circle",{cx,cy,r:28,fill:"url(#g)"},svg);
+    const ring=el("circle",{cx,cy,r:6,fill:"none",stroke:"#F28C38","stroke-width":1.5},svg);ring.style.animation="pulse 2.4s ease-out infinite";
+    el("circle",{cx,cy,r:6,fill:"#F28C38"},svg);
+    const g=el("g",{},svg);el("rect",{x:cx-82,y:cy-34,width:70,height:20,rx:10,fill:"#F28C38"},g);txt(g,cx-47,cy-20,"ENTRY","m","middle","#222326").setAttribute("font-weight","700")}
+  // last price tag
+  const L=S[K];const ly=Y(L.c);el("line",{x1:X(L.x),x2:W-PR,y1:ly,y2:ly,stroke:"#F2F2F2","stroke-opacity":.18},svg);
+  // status
+  const pill=$("#status");
+  if(!daily){pill.className="pill st-PASS";pill.innerHTML='<span class="dot"></span>'+C.weekly.filter}
+  else{pill.className="pill st-"+ev.state;pill.innerHTML='<span class="dot"></span>'+LABEL[ev.state]}
+  // conditions
+  const conds=[["Weekly Filter",C.weeklyOK,C.weeklyText],["Zone Tested",daily&&ev.tested,"Daily Close in der Buy Zone"],["Trigger Close",daily&&ev.trig&&!ev.invd,C.triggerText],["Volume Confirmation",daily&&ev.volOK&&!ev.invd,"Trigger-Kerze > 1,2 × Ø-Volume (20)"]];
+  $("#conds").innerHTML=conds.map(c=>'<div class="cond '+(c[1]?"on":"")+'"><span class="box"></span><div><div class="lbl">'+c[0]+'</div><div class="sub">'+c[2]+'</div></div></div>').join("")+(ev.invd&&daily?'<div class="cond inv"><span class="box"></span><div><div class="lbl">Invalidated</div><div class="sub">'+C.invText+'</div></div></div>':"");
+  $("#caption").textContent=daily?C.scenarios[st.scn].text:C.weekly.text;
+}
+function setPressed(group,val){document.querySelectorAll('[data-g="'+group+'"]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===val))}
+function play(){if(st.playing)return;st.playing=true;const S=series();let k=Math.floor(S.length*0.25);const step=()=>{st.k=k;draw();k++;if(k<S.length&&st.playing){setTimeout(()=>requestAnimationFrame(step),55)}else{st.playing=false;st.k=null;draw()}};step()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.g==="scn"){st.scn=b.dataset.v;st.tf="daily";setPressed("tf","daily");setPressed("scn",st.scn);st.playing=false;st.k=null;draw()}
+  else if(b.dataset.g==="tf"){st.tf=b.dataset.v;setPressed("tf",st.tf);st.playing=false;st.k=null;draw()}
+  else if(b.dataset.layer){const l=b.dataset.layer;st.layers[l]=!st.layers[l];b.setAttribute("aria-pressed",st.layers[l]);draw()}
+  else if(b.id==="play"){st.tf="daily";setPressed("tf","daily");play()}});
+// init
+$("#title").textContent=C.title;$("#rank").textContent=C.rankText;
+document.querySelectorAll("[data-layer]").forEach(b=>b.setAttribute("aria-pressed",st.layers[b.dataset.layer]));
+const h=location.hash.slice(1);if(C.scenarios[h])st.scn=h;if(h==="weekly")st.tf="weekly";setPressed("scn",st.scn);setPressed("tf",st.tf);draw();
+})();
+</script></body></html>
