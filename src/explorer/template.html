@@ -41,8 +41,8 @@ svg .s{font-family:var(--sans);font-weight:500}
 #rev li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--t2)}
 #rev .n{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid var(--bl);color:var(--bl);font-family:var(--mono);font-size:11px;display:flex;align-items:center;justify-content:center}
 #alt{font-size:12.5px;line-height:1.45;color:var(--t3);border-left:2px solid #4A4D53;padding-left:10px;margin-top:12px}
-.mrow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--t2);text-align:left}
-.mrow.act{color:var(--t1)}.mrow.act span:first-child::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:8px;vertical-align:1px}
+.mrow{display:block;width:100%;padding:8px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--t2);text-align:left}
+.mrow .mt{display:flex;justify-content:space-between;align-items:center}.mrow .mw{display:block;font-size:12px;color:var(--t3);margin-top:3px;line-height:1.4}.mrow.act{color:var(--t1)}.mrow.act .mt span:first-child::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:8px;vertical-align:1px}
 .mnote,.note{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#5E6168;text-transform:uppercase;line-height:1.6;margin-top:10px}
 #fusionnote{font-size:12.5px;color:var(--t3);line-height:1.45;border:1px dashed var(--border);border-radius:12px;padding:8px 10px}
 #play{font-family:var(--mono);font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:var(--or);border:1px solid rgba(242,140,56,.45);border-radius:999px;padding:7px 14px}
@@ -58,7 +58,7 @@ svg .s{font-family:var(--sans);font-weight:500}
 </div>
 <div class="grid">
 <div class="card chartc"><svg id="chart" viewBox="0 0 1000 560" role="img" aria-label="Setup Chart"></svg>
-<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 10px 8px"><span class="note" style="margin:0">Schematic model · keine Marktdaten · Ideal Case der gewählten Qualität</span><button id="play">Replay</button></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 10px 8px"><span class="note" style="margin:0">Schematic model · keine Marktdaten · Very High = Ideal Case</span><button id="play">Replay</button></div></div>
 <div class="card side">
 <div class="sec"><div class="lbl">Most Probable Scenario · Ideal Case</div><p id="ideal"></p></div>
 <div id="fusionnote">Fusion ist eine Best-Case-Referenz, kein Pflichtfilter. Jede Methode funktioniert auch allein.</div>
@@ -69,6 +69,6 @@ svg .s{font-family:var(--sans);font-weight:500}
 <div class="lower">
 <div class="card"><div class="lbl">Trend Reversal Signal</div><ol id="rev"></ol><div id="alt"></div></div>
 <div class="card"><div class="lbl">Setup Quality · Warum?</div><div id="qhead" style="margin-top:10px"></div><div id="qwhy"></div><div id="qlist"></div></div>
-<div class="card"><div class="lbl">Method Quality Matrix</div><div id="matrix" style="margin-top:6px"></div><div class="mnote">Einschätzung je Methode (Most Probable), keine Trefferquote. Methoden müssen nicht gleichzeitig passen.</div></div>
+<div class="card"><div class="lbl">Method Quality Matrix</div><div id="matrix" style="margin-top:6px"></div><div class="mnote">Method Rating = Einschätzung je Methode, keine Trefferquote. Punkt am Quality-Button = Rating. Methoden müssen nicht gleichzeitig passen.</div></div>
 </div>
 </div><script>window.SETUPS=%%DATA%%;window.DEFAULT_SETUP=%%DEF%%;</script><script>%%JS%%</script></body></html>

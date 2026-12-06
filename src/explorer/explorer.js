@@ -6,7 +6,7 @@ const QN={vh:"Very High",h:"High",m:"Medium",l:"Low"}, QORD=["vh","h","m","l"];
 const st={s:window.DEFAULT_SETUP||0,m:"elliott",q:null,a:"aggr",k:null,playing:false};
 const W=1000,H=560,PL=16,PR=215,PT=22,VOLH=62,PB=20;
 const SU=()=>D[st.s], ME=()=>SU().methods[st.m];
-const curQ=()=>st.q||SU().rating[st.m]||"vh";
+const curQ=()=>st.q||"vh";
 
 function noise(i,a){return a*(Math.sin(i*12.9898)*0.5+Math.sin(i*4.1+1.3)*0.35+Math.sin(i*1.7)*0.15)}
 function series(path){const out=[];for(let s=1;s<path.length;s++){const[x0,y0]=path[s-1],[x1,y1,v]=path[s];
@@ -97,7 +97,7 @@ function panel(en,q,path){
   $("#ideal").textContent=me.ideal;
   const states=me.q[q],miss=me.factors.filter((f,i)=>!states[i]);
   const why=q==="vh"?"Alle Kriterien erfüllt.":q==="h"?"Fehlt: "+miss.join(", ")+".":q==="m"?"Fehlt: "+miss.join(", ")+".":"Nur "+(4-miss.length)+" von 4 Kriterien. Aggressive nicht empfohlen, nur Conservative.";
-  $("#qhead").innerHTML='<span class="qb q-'+q+'">'+QN[q]+'</span><span class="qn">'+(4-miss.length)+' / 4 Kriterien</span>'+(su.rating[st.m]===q?'<span class="mp">Most Probable</span>':'');
+  $("#qhead").innerHTML='<span class="qb q-'+q+'">'+QN[q]+'</span><span class="qn">'+(4-miss.length)+' / 4 Kriterien</span>'+(su.rating[st.m]===q?'<span class="mp">= Method Rating</span>':'');
   $("#qwhy").textContent=why;
   $("#qlist").innerHTML=me.factors.map((f,i)=>'<div class="cond '+(states[i]?"on":"")+'"><span class="box"></span><span>'+esc(f)+'</span></div>').join("");
   const A=st.a==="aggr";
@@ -110,7 +110,7 @@ function panel(en,q,path){
   $("#alt").style.display=me.alt?"block":"none";if(me.alt)$("#alt").textContent=me.alt;
   $("#fusionnote").style.display=st.m==="fusion"?"block":"none";
   // matrix
-  $("#matrix").innerHTML=["elliott","wyckoff","volume","structure"].map(m=>{const g=su.rating[m];return '<button class="mrow'+(st.m===m?" act":"")+'" data-m="'+m+'"><span>'+MN[m]+'</span><span class="qb q-'+g+'">'+QN[g]+'</span></button>'}).join("");
+  $("#matrix").innerHTML=["elliott","wyckoff","volume","structure"].map(m=>{const g=su.rating[m];return '<button class="mrow'+(st.m===m?" act":"")+'" data-m="'+m+'"><span class="mt"><span>'+MN[m]+'</span><span class="qb q-'+g+'">'+QN[g]+'</span></span><span class="mw">'+esc(su.ratingWhy[m])+'</span></button>'}).join("");
   // pressed states
   document.querySelectorAll("[data-g]").forEach(b=>{const g=b.dataset.g,v=b.dataset.v;b.setAttribute("aria-pressed",String((g==="m"&&v===st.m)||(g==="q"&&v===q)||(g==="a"&&v===st.a)||(g==="s"&&+v===st.s)))});
   document.querySelectorAll('[data-g="q"]').forEach(b=>b.classList.toggle("mp",su.rating[st.m]===b.dataset.v));

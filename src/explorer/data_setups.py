@@ -21,7 +21,7 @@ S1_M = ov(S1, x52=[52.5,1.0], x55=[47.4,1.3], x57=[52,.9], x60=[50.2,.8], x63=[5
 S1_L = ov(S1, x52=[52,1.2], x55=[45,1.8], x57=[49,1.1], x60=[47.2,1.1], x63=[49.5,.9], x66=[52.5,1.0], x70=[58.4,1.1], x73=[56.2,1.0], x78=[63,1.0], x86=[71,1], x94=[78,.9], x100=[84,.9])
 
 SETUP1 = dict(
- id="st1", no="01", title="Spring at the Wave 2 Low", short="Spring / W2",
+ id="st1", ratingWhy={'elliott': 'Zone klar, aber das Ende von Wave 2 ist nur subjektiv zählbar.', 'wyckoff': 'Spring + Test ist der Lehrbuch-Entry (Phase C), Invalidation eng und eindeutig.', 'volume': 'Dry-up gut lesbar, Stopping Volume am Tief nicht immer eindeutig.', 'structure': 'Higher Low und CHoCH kommen spät: der frühe Entry hat noch keinen Strukturbeleg.'}, no="01", title="Spring at the Wave 2 Low", short="Spring / W2",
  situation="Erster Pullback nach einer Trendwende: Der Kurs fällt nach dem ersten Anstieg zurück, sticht kurz unter den Support und dreht.",
  weekly="Weekly Uptrend (HH / HL)",
  range=[34,104], paths=dict(vh=S1, h=S1_H, m=S1_M, l=S1_L),
@@ -135,7 +135,7 @@ S2_M = ov(S2, x58=[66,1.5], x62=[64.6,.9], x66=[58.4,1.0], x69=[60.4,.8], x72=[6
 S2_L = ov(S2, x54=[59.4,1.0], x58=[64,1.1], x62=[63,1.0], x66=[57.7,1.5], x69=[59,1.0], x72=[61,1.0], x76=[64.4,1.0], x82=[67.5,1.0], x88=[72,.9], x94=[76,.9], x100=[79,.9])
 
 SETUP2 = dict(
- id="st2", no="02", title="Breakout Retest (BU / LPS)", short="BU / LPS",
+ id="st2", ratingWhy={'elliott': 'Breakout als Wave 1 oder als B-Welle eines Flats oft nicht unterscheidbar.', 'wyckoff': 'SOS + BU / LPS: klares Level (Creek), klare Invalidation.', 'volume': 'Breakout-Volume klar sichtbar, Dry-up im Retest nicht immer sauber.', 'structure': 'Breakout-Retest ist reine Struktur: Level, Reclaim und Higher Low eindeutig.'}, no="02", title="Breakout Retest (BU / LPS)", short="BU / LPS",
  situation="Der Kurs bricht aus einer Seitwärts-Range nach oben aus und testet die alte Range-Decke von oben.",
  weekly="Weekly Uptrend (HH / HL)",
  range=[44,94], paths=dict(vh=S2, h=S2_H, m=S2_M, l=S2_L),
@@ -249,7 +249,7 @@ S3_M = ov(S3, x52=[59.2,.8], x55=[61,.7], x58=[64,1.1], x64=[71,1.1], x72=[78,1.
 S3_L = ov(S3, x45=[64,.9], x48=[67.5,.8], x52=[55,1.4], x55=[58,.9], x58=[60.5,.9], x64=[66,1.0], x72=[72,1], x80=[77,.9], x88=[80,.9])
 
 SETUP3 = dict(
- id="st3", no="03", title="Wave 4 Pullback", short="Wave 4",
+ id="st3", ratingWhy={'elliott': 'Klare Regeln (kein Overlap, 38,2 %), aber die Form von Wave 4 variiert stark.', 'wyckoff': 'Re-Accumulation ist oft erst im Nachhinein von Distribution zu trennen.', 'volume': 'Fallendes Volume im Pullback ist gut sichtbar.', 'structure': 'HH / HL klar, das Pullback-Low ist aber erst nach dem BOS bestätigt.'}, no="03", title="Wave 4 Pullback", short="Wave 4",
  situation="Pullback in einem laufenden Aufwärtstrend nach einer starken Welle. Kauf für den letzten Schub.",
  weekly="Weekly Uptrend (HH / HL)",
  range=[26,98], paths=dict(vh=S3, h=S3_H, m=S3_M, l=S3_L),
