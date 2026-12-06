@@ -1,0 +1,81 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Setup Rank</title><style>:root{--bg:#222326;--card:#25262A;--border:#2E3034;--warm:#3A2E25;--cool:#1E2431;--t1:#F2F2F2;--t2:#E6E6E6;--t3:#8A8D93;--or:#F28C38;--bl:#7FB2D0;
+--sans:Inter,"SF Pro Display",-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 420px at 92% -10%,var(--warm),transparent 70%),radial-gradient(800px 420px at -5% 110%,var(--cool),transparent 70%),var(--bg);min-height:100vh}
+.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;background:rgba(0,0,0,.12)}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3);padding:7px 12px;border-radius:999px;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:#2E3034;color:var(--t1)}
+.seg.or button[aria-pressed=true]{background:rgba(242,140,56,.14);color:var(--or)}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3);border:1px solid var(--border);border-radius:999px;padding:6px 11px;transition:all .25s}
+.chip[aria-pressed=true]{color:var(--t1);border-color:#4A4D53}
+.chip[aria-pressed=true] i{background:var(--bl)}
+.chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4A4D53;margin-right:7px;vertical-align:1px;transition:background .25s}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;border-radius:999px;padding:7px 14px;border:1px solid var(--border);color:var(--t3);transition:all .3s}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;position:relative}
+.st-WATCHLIST{color:var(--t3)}
+.st-APPROACHING{color:var(--bl);border-color:rgba(127,178,208,.35)}
+.st-FORMING{color:var(--bl);border-color:rgba(127,178,208,.6);background:rgba(127,178,208,.08)}
+.st-TRIGGERED{color:var(--or);border-color:rgba(242,140,56,.6);background:rgba(242,140,56,.1);box-shadow:0 0 24px rgba(242,140,56,.18)}
+.st-TRIGGERED .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--or);animation:ring 2.4s ease-out infinite}
+.st-INVALIDATED{color:var(--t3);text-decoration:line-through;border-style:dashed}
+.st-PASS{color:var(--bl);border-color:rgba(127,178,208,.45)}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes pulse{0%{r:6;opacity:.55}100%{r:22;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wrap{padding:28px 32px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-weight:300;font-size:26px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:44px 1fr 118px;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--border);border-radius:18px;background:var(--card);cursor:pointer;transition:border-color .25s,background .25s,opacity .25s,transform .25s}
+.row:hover{transform:translateX(2px)}
+.row.sel{border-color:#4A4D53;background:#2A2B30}
+.row.top{border-color:rgba(242,140,56,.45);background:linear-gradient(90deg,rgba(242,140,56,.09),rgba(242,140,56,0) 55%),var(--card)}
+.row.top.sel{border-color:rgba(242,140,56,.75)}
+.row.dim{opacity:.32}
+.rk{font-family:var(--mono);font-size:22px;font-weight:300;color:var(--t3)}
+.top .rk{color:var(--or)}
+.nm{font-size:15px;font-weight:500;color:var(--t1)}
+.mt{margin-top:5px;display:flex;gap:6px;flex-wrap:wrap}
+.mt span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--bl);border:1px solid rgba(127,178,208,.3);border-radius:999px;padding:2px 8px}
+.odds{text-align:right}
+.bar{display:flex;gap:3px;justify-content:flex-end;margin-top:6px}
+.bar i{width:16px;height:5px;border-radius:2px;background:#36383D}
+.bar i.on{background:#8A8D93}.top .bar i.on{background:var(--or)}
+.det{padding:24px 26px}
+.det h2{font-weight:300;font-size:22px;margin:6px 0 18px;color:var(--t1)}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:12px 16px;font-size:14px;line-height:1.5;color:var(--t2)}
+.kv .lbl{padding-top:2px}
+.kv .bz{color:var(--or);font-family:var(--mono);font-size:13px}
+.kv .m{font-family:var(--mono);font-size:13px}
+.note{margin-top:18px;font-size:12px;color:var(--t3);line-height:1.5}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="hd"><div><div class="lbl">Setup Center · Long Only</div><h1>Setups nach Rang</h1></div>
+<div class="seg" id="flt"><button data-f="all" aria-pressed="true">Alle</button><button data-f="trend" aria-pressed="false">Trend · Weekly Up</button><button data-f="ct" aria-pressed="false">Countertrend</button></div></div>
+<div class="grid"><div class="list" id="list"></div><div class="card det" id="det"></div></div>
+<div class="note">Odds = qualitative Einschätzung aus den Quellen (Frost/Prechter, Wyckoff, VPA), keine gemessene Trefferquote. Erst Setup 1 suchen, dann 2, dann 3. Keine Anlageberatung.</div>
+</div><script>
+const D=[{"rank": 1, "name": "Spring at the Wave 2 Low", "methods": ["Elliott", "Wyckoff", "Volume"], "odds": "Very high", "weekly": "Uptrend (HH/HL)", "zone": "50–61,8 % von W1", "trigger": "Close > Spring-Test-High", "inv": "< Start W1", "target": "150–161,8 % W1", "nobuy": "Spring mit High Volume, Weekly Lower Low"}, {"rank": 2, "name": "Breakout Retest (BU / LPS)", "methods": ["Wyckoff", "Volume"], "odds": "Very high", "weekly": "Uptrend (HH/HL)", "zone": "Creek-Retest von oben", "trigger": "Close > Pullback-High", "inv": "Close tief in der Range", "target": "Frühere Highs (AR/BC)", "nobuy": "Retest mit Wide Candles + High Volume"}, {"rank": 3, "name": "Wave 4 Pullback", "methods": ["Elliott", "Volume"], "odds": "High", "weekly": "Uptrend (HH/HL)", "zone": "38,2–50 % von W3", "trigger": "Close > Deceleration Line", "inv": "W4 im Gebiet von W1", "target": "W5 = W1 bis 127 % W4", "nobuy": "Overlap mit W1, Pullback mit Verkaufsvolume"}, {"rank": 4, "name": "End of Correction (Wave C)", "methods": ["Elliott", "Wyckoff"], "odds": "Medium", "weekly": "Uptrend (HH/HL)", "zone": "C = 100–127 % A, 50–61,8 % Impulse", "trigger": "Close > B-Line", "inv": "< 78,6 % Impulse", "target": "Unter B-High", "nobuy": "C verlängert (W-X-Y), Weekly Lower Low"}, {"rank": 5, "name": "Wave B (Countertrend)", "methods": ["Elliott"], "odds": "Low", "weekly": "Impulse down komplett", "zone": "50–61,8 % von A", "trigger": "Close > B-Channel-Line", "inv": "< Low W5", "target": "100–127 % von A", "nobuy": "A nur 3 Subwaves"}, {"rank": 6, "name": "Wedge at the Bottom (Ending Diagonal)", "methods": ["Elliott"], "odds": "Very low", "weekly": "Impulse down, W3 ≥ 150 % W1", "zone": "1-3 Line, Ende Wave v", "trigger": "Close > 2-4 Line", "inv": "W5 länger als W3", "target": "79–100 % der Diagonal", "nobuy": "Linien divergieren, nur Intraday-Stich"}];
+const OD={"Very high":5,"High":4,"Medium":3,"Low":2,"Very low":1};
+let sel=0,f="all";
+function draw(){
+ document.getElementById("list").innerHTML=D.map((s,i)=>{const n=OD[s.odds]||0,ct=s.rank>4,dim=(f==="trend"&&ct)||(f==="ct"&&!ct);
+ return `<div class="row ${s.rank===1?"top":""} ${i===sel?"sel":""} ${dim?"dim":""}" data-i="${i}"><div class="rk">0${s.rank}</div><div><div class="nm">${s.name}</div><div class="mt">${s.methods.map(m=>`<span>${m}</span>`).join("")}</div></div><div class="odds"><div class="lbl">${s.odds}</div><div class="bar">${[1,2,3,4,5].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</div></div></div>`}).join("");
+ const s=D[sel];
+ document.getElementById("det").innerHTML=`<div class="lbl">Setup 0${s.rank} · Odds ${s.odds}</div><h2>${s.name}</h2><div class="kv">
+<div class="lbl">Weekly Filter</div><div>${s.weekly}</div>
+<div class="lbl">Buy Zone</div><div class="bz">${s.zone}</div>
+<div class="lbl">Entry Trigger</div><div class="m">${s.trigger}</div>
+<div class="lbl">Invalidation</div><div class="m">${s.inv}</div>
+<div class="lbl">Target</div><div>${s.target}</div>
+<div class="lbl">No Buy If</div><div>${s.nobuy}</div></div>`}
+document.addEventListener("click",e=>{const r=e.target.closest(".row");if(r){sel=+r.dataset.i;draw();return}
+ const b=e.target.closest("#flt button");if(b){f=b.dataset.f;document.querySelectorAll("#flt button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}});
+draw();
+</script></body></html>
