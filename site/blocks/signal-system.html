@@ -1,0 +1,67 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal System</title><style>:root{--bg:#222326;--card:#25262A;--border:#2E3034;--warm:#3A2E25;--cool:#1E2431;--t1:#F2F2F2;--t2:#E6E6E6;--t3:#8A8D93;--or:#F28C38;--bl:#7FB2D0;
+--sans:Inter,"SF Pro Display",-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t1);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 420px at 92% -10%,var(--warm),transparent 70%),radial-gradient(800px 420px at -5% 110%,var(--cool),transparent 70%),var(--bg);min-height:100vh}
+.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;background:rgba(0,0,0,.12)}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3);padding:7px 12px;border-radius:999px;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:#2E3034;color:var(--t1)}
+.seg.or button[aria-pressed=true]{background:rgba(242,140,56,.14);color:var(--or)}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--t3);border:1px solid var(--border);border-radius:999px;padding:6px 11px;transition:all .25s}
+.chip[aria-pressed=true]{color:var(--t1);border-color:#4A4D53}
+.chip[aria-pressed=true] i{background:var(--bl)}
+.chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4A4D53;margin-right:7px;vertical-align:1px;transition:background .25s}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;border-radius:999px;padding:7px 14px;border:1px solid var(--border);color:var(--t3);transition:all .3s}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor;position:relative}
+.st-WATCHLIST{color:var(--t3)}
+.st-APPROACHING{color:var(--bl);border-color:rgba(127,178,208,.35)}
+.st-FORMING{color:var(--bl);border-color:rgba(127,178,208,.6);background:rgba(127,178,208,.08)}
+.st-TRIGGERED{color:var(--or);border-color:rgba(242,140,56,.6);background:rgba(242,140,56,.1);box-shadow:0 0 24px rgba(242,140,56,.18)}
+.st-TRIGGERED .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--or);animation:ring 2.4s ease-out infinite}
+.st-INVALIDATED{color:var(--t3);text-decoration:line-through;border-style:dashed}
+.st-PASS{color:var(--bl);border-color:rgba(127,178,208,.45)}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+@keyframes pulse{0%{r:6;opacity:.55}100%{r:22;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wrap{padding:28px 32px}
+h1{font-weight:300;font-size:26px;margin:8px 0 22px}
+.rail{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative}
+.st{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px 18px 18px;cursor:pointer;transition:border-color .3s,background .3s,transform .25s;position:relative}
+.st:hover{transform:translateY(-2px)}
+.st .n{font-family:var(--mono);font-size:11px;color:#5E6168;letter-spacing:.14em}
+.st .t{font-family:var(--mono);font-size:12px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;margin:10px 0 10px;display:flex;align-items:center;gap:8px}
+.st .t .dot{width:7px;height:7px;border-radius:50%;background:currentColor;position:relative;flex:none}
+.st p{margin:0;font-size:13px;line-height:1.5;color:var(--t3)}
+.s1 .t{color:var(--t3)}.s2 .t{color:var(--bl)}.s3 .t{color:var(--bl)}.s4 .t{color:var(--or)}.s5 .t{color:var(--t3);text-decoration:line-through}
+.s3{border-color:rgba(127,178,208,.35)}
+.s4{border-color:rgba(242,140,56,.55);background:linear-gradient(180deg,rgba(242,140,56,.10),rgba(242,140,56,0) 60%),var(--card)}
+.s4 .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--or);animation:ring 2.4s ease-out infinite}
+.s5{border-style:dashed}
+.st.sel{box-shadow:0 0 0 1px #4A4D53 inset}
+.flow{height:2px;background:linear-gradient(90deg,#4A4D53,var(--bl) 45%,var(--or) 78%,transparent);margin:18px 0 0;border-radius:2px;position:relative;overflow:hidden}
+.flow i{position:absolute;top:0;left:-20%;width:20%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:run 4s linear infinite}
+@keyframes run{to{left:100%}}
+.detail{margin-top:18px;padding:20px 22px;border-radius:20px;border:1px solid var(--border);background:rgba(0,0,0,.12);display:grid;grid-template-columns:200px 1fr;gap:10px 20px;font-size:14px;line-height:1.55;color:var(--t2)}
+.detail .lbl{padding-top:2px}
+.rule{font-family:var(--mono);font-size:13px;color:var(--t1)}
+@media(max-width:900px){.rail{grid-template-columns:1fr 1fr}.detail{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="lbl">Signal System · Long Only</div><h1>Vom Kandidaten zum Entry</h1>
+<div class="rail" id="rail"></div><div class="flow"><i></i></div>
+<div class="detail" id="det"></div></div>
+<script>
+const S=[
+["WATCHLIST","Wird beobachtet. Kurs mehr als 5 % über der Buy Zone.","Close > Buy Zone High × 1,05","Levels eintragen: Buy Zone, Trigger, Invalidation, Target. Weekly Filter prüfen."],
+["APPROACHING BUY ZONE","Kurs 0–5 % über der Buy Zone.","Buy Zone High < Close ≤ Buy Zone High × 1,05","Alarm setzen, Trigger-Level und Volume-Verhalten vorbereiten. Noch kein Kauf."],
+["SETUP FORMING","Kurs in der Buy Zone, Trigger fehlt noch.","Buy Zone Low ≤ Close ≤ Buy Zone High","Auf Spring, Test oder Pullback mit trockenem Volume achten. Kurs in der Zone ist noch kein Kaufsignal."],
+["ENTRY TRIGGERED","Alle Bedingungen erfüllt.","Zone Tested + Weekly Filter OK + Daily Close > Trigger + Close ≥ Buy Zone Low","Long Master Check durchgehen, Trade Plan ins Journal, Kauf. Volume über Ø 20 stärkt das Signal."],
+["INVALIDATED","Setup ungültig.","Daily Close < Invalidation","Nicht kaufen bzw. Exit. Count neu bewerten, Alternate Scenario prüfen."]];
+let sel=3;
+function draw(){document.getElementById("rail").innerHTML=S.map((s,i)=>`<div class="st s${i+1} ${i===sel?"sel":""}" data-i="${i}"><div class="n">0${i+1}</div><div class="t"><span class="dot"></span>${s[0]}</div><p>${s[1]}</p></div>`).join("");
+const s=S[sel];document.getElementById("det").innerHTML=`<div class="lbl">Bedingung</div><div class="rule">${s[2]}</div><div class="lbl">Was tun</div><div>${s[3]}</div><div class="lbl">Datenstand</div><div>Status nutzt nur abgeschlossene Daily Closes. Fehlt ein Wert: DATA MISSING. Älter als 3 Tage: STALE DATA.</div>`}
+document.addEventListener("click",e=>{const c=e.target.closest(".st");if(c){sel=+c.dataset.i;draw()}});draw();
+</script></body></html>
