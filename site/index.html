@@ -86,11 +86,11 @@ svg.sp{display:block;width:100%;height:96px;margin:10px 0 6px}
 @media(max-width:760px){.sum{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px}.grid{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <header><div><div class="lbl">Swing Trade Cockpit · Long Only · Spot</div><h1>Market &amp; <b>Long Signals</b></h1></div>
-<div class="feed"><span class="tag" id="tDelay"><span class="d"></span><span>Lade Daten</span></span><span class="tag" id="tLive"><span class="d"></span><span>Crypto live · verbinde</span></span></div></header>
+<div class="feed"><span class="tag" id="tDelay"><span class="d"></span><span>Loading Data</span></span><span class="tag" id="tLive"><span class="d"></span><span>Crypto live · connecting</span></span></div></header>
 <div class="sum" id="sum"></div>
-<div class="sec"><span class="lbl">Setups mit Levels</span><span class="ln"></span><span class="lbl" id="nSet"></span></div>
-<div class="grid" id="grid"><div class="empty lbl">Lade Daten …</div></div>
-<div id="watchWrap"><div class="sec"><span class="lbl">Nur beobachten · ohne Levels</span><span class="ln"></span></div>
+<div class="sec"><span class="lbl">Setups with Levels</span><span class="ln"></span><span class="lbl" id="nSet"></span></div>
+<div class="grid" id="grid"><div class="empty lbl">Loading Data …</div></div>
+<div id="watchWrap"><div class="sec"><span class="lbl">Watch Only · No Levels</span><span class="ln"></span></div>
 <div class="rows" id="rows"></div>
 <div class="hint">Neuer Ticker: Zeile in der Notion-Watchlist anlegen (Ticker + Asset reicht). Sobald Buy Zone und Invalidation drinstehen, wird daraus eine Setup-Karte.</div></div>
 </div>
@@ -118,10 +118,10 @@ function spark(it,W,H,mini){
   return `<svg class="${mini?"":"sp"}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E6E6E6" stop-opacity=".10"/><stop offset="1" stop-color="#E6E6E6" stop-opacity="0"/></linearGradient></defs>${g}${area}<path d="${d}" fill="none" stroke="${mini?"#8A8D93":"#E6E6E6"}" stroke-width="${mini?1.2:1.6}" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
 }
 function dist(it,p){ // distance price -> buy zone
-  if(p==null||!hasLv(it))return{v:null,t:"Levels fehlen"};
-  if(p>it.zh){const d=(p-it.zh)/p*100;return{v:d,t:"bis Buy Zone",s:"−"+f(d,1)+" %"}}
-  if(p>=it.zl)return{v:0,t:"in der Buy Zone",s:"0 %"};
-  return{v:-1,t:"unter Buy Zone",s:"+"+f((it.zl-p)/p*100,1)+" %"};
+  if(p==null||!hasLv(it))return{v:null,t:"Levels missing"};
+  if(p>it.zh){const d=(p-it.zh)/p*100;return{v:d,t:"to Buy Zone",s:"−"+f(d,1)+" %"}}
+  if(p>=it.zl)return{v:0,t:"in Buy Zone",s:"0 %"};
+  return{v:-1,t:"below Buy Zone",s:"+"+f((it.zl-p)/p*100,1)+" %"};
 }
 function map(it,p){ // horizontal level map: invalidation .. target
   const pts=[it.inv,it.zl,it.zh,it.trg,it.t1,p].filter(v=>v!=null);
@@ -139,7 +139,7 @@ function srcLabel(it){return it.error?it.error:(live[it.symbol]?'<span class="lv
 function card(it){
   const k=KEY(it.status), p=px(it), d=dec(p), ds=dist(it,p);
   const chg=it.prevClose&&p?((p-it.prevClose)/it.prevClose*100):null;
-  return `<article class="card ${k}"><div class="top"><div class="id"><div class="logo">${initials(it.ticker)}</div><div><div class="name">${it.ticker}</div><span class="setup ${it.setup?"":"none"}">${it.setup||"Setup offen"}</span></div></div><span class="pill ${k}"><span class="d"></span>${NAME[k]}</span></div>
+  return `<article class="card ${k}"><div class="top"><div class="id"><div class="logo">${initials(it.ticker)}</div><div><div class="name">${it.ticker}</div><span class="setup ${it.setup?"":"none"}">${it.setup||"Setup open"}</span></div></div><span class="pill ${k}"><span class="d"></span>${NAME[k]}</span></div>
   <div class="px"><div><span class="price" data-sym="${it.symbol}">${f(p,d)}</span> <span class="chg ${chg<0?"dn":""}" data-chg="${it.symbol}">${chg==null?"":(chg>=0?"+":"")+f(chg,2)+" %"}</span></div><div class="dist"><span class="lbl" data-dt="${it.symbol}">${ds.t}</span><b data-ds="${it.symbol}">${ds.s||"–"}</b></div></div>
   ${spark(it,400,96)}
   ${map(it,p)}
@@ -148,7 +148,7 @@ function card(it){
 }
 function row(it){
   const p=px(it),chg=it.prevClose&&p?((p-it.prevClose)/it.prevClose*100):null;
-  return `<div class="row"><div class="logo">${initials(it.ticker)}</div><div><div class="nm">${it.ticker}</div><div class="sub" data-src="${it.symbol}">${it.error?"Keine Daten":(it.asset||"")+(live[it.symbol]?" · live":"")}</div></div>${spark(it,90,30,true)}<div class="rp"><b data-sym="${it.symbol}">${f(p,dec(p))}</b><span class="chg ${chg<0?"dn":""}" data-chg="${it.symbol}">${chg==null?"":(chg>=0?"+":"")+f(chg,2)+" %"}</span></div></div>`;
+  return `<div class="row"><div class="logo">${initials(it.ticker)}</div><div><div class="nm">${it.ticker}</div><div class="sub" data-src="${it.symbol}">${it.error?"No Data":(it.asset||"")+(live[it.symbol]?" · live":"")}</div></div>${spark(it,90,30,true)}<div class="rp"><b data-sym="${it.symbol}">${f(p,dec(p))}</b><span class="chg ${chg<0?"dn":""}" data-chg="${it.symbol}">${chg==null?"":(chg>=0?"+":"")+f(chg,2)+" %"}</span></div></div>`;
 }
 function render(){
   if(!DATA)return; const items=(DATA.items||[]).filter(i=>i.ticker);
@@ -158,14 +158,14 @@ function render(){
   document.getElementById("sum").innerHTML=ORDER.map(k=>`<div class="${!cnt[k]?"zero":k==="TRIGGERED"?"hot":(k==="FORMING"||k==="APPROACHING")?"cool":""}"><span class="lbl">${lab[k]}</span><b>${cnt[k]||0}</b></div>`).join("");
   const sorted=[...set].sort((a,b)=>(SORT.indexOf(KEY(a.status))-SORT.indexOf(KEY(b.status)))||((dist(a,px(a)).v??99)-(dist(b,px(b)).v??99)));
   document.getElementById("nSet").textContent=set.length+" Ticker";
-  document.getElementById("grid").innerHTML=sorted.length?sorted.map(card).join(""):'<div class="empty lbl">Noch kein Ticker mit Buy Zone und Invalidation</div>';
+  document.getElementById("grid").innerHTML=sorted.length?sorted.map(card).join(""):'<div class="empty lbl">No Ticker with Buy Zone + Invalidation yet</div>';
   document.getElementById("rows").innerHTML=watch.map(row).join("");
   document.getElementById("watchWrap").style.display=watch.length?"":"none";
   const t=new Date(DATA.updatedAt),ago=Math.round((Date.now()-t)/60000);
   const tg=document.getElementById("tDelay");
-  tg.lastChild.textContent="Daily Close · Yahoo · "+t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+(ago>60?" · "+Math.round(ago/60)+" h alt":"");
+  tg.lastChild.textContent="Daily Close · Yahoo · "+t.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+(ago>60?" · "+Math.round(ago/60)+" h old":"");
 }
-async function load(){try{const r=await fetch("data/quotes.json?"+Date.now());DATA=await r.json();render();connect()}catch(e){document.querySelector("#tDelay span:last-child").textContent="Daten nicht erreichbar"}}
+async function load(){try{const r=await fetch("data/quotes.json?"+Date.now());DATA=await r.json();render();connect()}catch(e){document.querySelector("#tDelay span:last-child").textContent="Data unavailable"}}
 let ws=null,wsKey="";
 function connect(){
   const syms=(DATA?.items||[]).filter(i=>i.asset==="Crypto"&&/-USD$/.test(i.symbol||"")).map(i=>i.symbol);
@@ -181,7 +181,7 @@ function connect(){
     const ds=dist(it,p);document.querySelectorAll(`[data-ds="${sym}"]`).forEach(el=>el.textContent=ds.s||"–");document.querySelectorAll(`[data-dt="${sym}"]`).forEach(el=>el.textContent=ds.t);
     if(hasLv(it)){const mp=document.querySelector(`[data-map="${sym}"]`);if(mp)mp.outerHTML=map(it,p)}
     if(first)document.querySelectorAll(`[data-src="${sym}"]`).forEach(el=>el.innerHTML=el.closest(".row")?(it.asset+" · live"):srcLabel(it))};
-  ws.onclose=()=>{tag.className="tag";tag.lastChild.textContent="Crypto live · getrennt";wsKey="";setTimeout(connect,10000)};
+  ws.onclose=()=>{tag.className="tag";tag.lastChild.textContent="Crypto live · disconnected";wsKey="";setTimeout(connect,10000)};
 }
 load();setInterval(load,5*60*1000);
 </script></body></html>
