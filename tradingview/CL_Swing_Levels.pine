@@ -1,0 +1,191 @@
+//@version=6
+// =====================================================================
+//  [CL] Swing Levels  ·  v1.0  ·  2026-12-07
+//  Erstellt von Claude (Projekt "Notion - TA") fuer Amir.
+//  Eigenes, neues Script. Aendert keine bestehenden Charts/Indikatoren.
+//  Nur Long-Setups. Kein Risk/Reward, keine Position Size.
+//  Keine Anlageberatung. Levels sind subjektiv, Invalidation beachten.
+// =====================================================================
+indicator("[CL] Swing Levels", shorttitle = "[CL] Swing Levels", overlay = true, max_boxes_count = 10, max_lines_count = 20, max_labels_count = 20)
+
+// ---------- Farben (Designsystem v5) ----------
+C_ORANGE = #F28C38
+C_BLUE   = #7FB2D0
+C_TEXT   = #F2F2F2
+C_MUTED  = #8A8D93
+C_BG     = #222326
+C_CARD   = #25262A
+C_BORDER = #2E3034
+
+// ---------- Inputs ----------
+G_SRC = "Levels"
+srcMode  = input.string("Liste", "Quelle", options = ["Liste", "Manuell"], group = G_SRC, tooltip = "Liste: Levels pro Ticker aus dem Textfeld. Manuell: Felder unten gelten fuer jeden Chart.")
+levelTxt = input.text_area("BTCUSD; 0; 0; 0; 0; 0\nNVDA; 0; 0; 0; 0; 0", "Liste (Ticker; Buy Low; Buy High; Trigger; Invalidation; Target)", group = G_SRC, tooltip = "Eine Zeile pro Ticker. Ticker wie oben im Chart (ohne Boerse), z. B. BTCUSD, ETHUSD, NVDA, SPX, XAUUSD, XAGUSD. 0 = nicht gesetzt.")
+
+G_MAN = "Manuell"
+mBuyLow  = input.float(0.0, "Buy Zone Low",  group = G_MAN)
+mBuyHigh = input.float(0.0, "Buy Zone High", group = G_MAN)
+mTrigger = input.float(0.0, "Trigger",       group = G_MAN)
+mInval   = input.float(0.0, "Invalidation",  group = G_MAN)
+mTarget  = input.float(0.0, "Target",        group = G_MAN)
+
+G_OPT = "Optionen"
+useWeekly = input.bool(true, "Weekly-Trendfilter anzeigen (Kurs ueber steigender 30W-SMA)", group = G_OPT)
+useVolume = input.bool(true, "Volume-Spike beim Trigger pruefen", group = G_OPT)
+volMult   = input.float(1.5, "Volume-Spike = x-fache des 20-Bar-Schnitts", minval = 1.0, step = 0.1, group = G_OPT)
+showPanel = input.bool(true, "Status-Panel anzeigen", group = G_OPT)
+panelPos  = input.string("Oben rechts", "Panel-Position", options = ["Oben rechts", "Unten rechts", "Oben links"], group = G_OPT)
+lookback  = input.int(60, "Levels zeichnen ab (Bars zurueck)", minval = 5, maxval = 400, group = G_OPT)
+
+// ---------- Levels lesen ----------
+f_num(string s) =>
+    float v = str.tonumber(str.replace_all(s, " ", ""))
+    na(v) or v <= 0 ? na : v
+
+var float buyLow  = na
+var float buyHigh = na
+var float trigger = na
+var float inval   = na
+var float target  = na
+var bool  found   = false
+
+if barstate.isfirst
+    if srcMode == "Manuell"
+        buyLow  := mBuyLow  > 0 ? mBuyLow  : na
+        buyHigh := mBuyHigh > 0 ? mBuyHigh : na
+        trigger := mTrigger > 0 ? mTrigger : na
+        inval   := mInval   > 0 ? mInval   : na
+        target  := mTarget  > 0 ? mTarget  : na
+        found   := not na(buyLow) and not na(buyHigh)
+    else
+        string me = str.upper(syminfo.ticker)
+        array<string> rows = str.split(levelTxt, "\n")
+        for r in rows
+            array<string> p = str.split(r, ";")
+            if array.size(p) >= 6
+                string t = str.upper(str.replace_all(array.get(p, 0), " ", ""))
+                if t == me
+                    buyLow  := f_num(array.get(p, 1))
+                    buyHigh := f_num(array.get(p, 2))
+                    trigger := f_num(array.get(p, 3))
+                    inval   := f_num(array.get(p, 4))
+                    target  := f_num(array.get(p, 5))
+                    found   := not na(buyLow) and not na(buyHigh)
+    // Buy Low / High vertauscht? -> korrigieren
+    if found and buyLow > buyHigh
+        float tmp = buyLow
+        buyLow  := buyHigh
+        buyHigh := tmp
+
+// ---------- Weekly-Trendfilter + Volume ----------
+[wClose, wSma, wSmaPrev] = request.security(syminfo.tickerid, "W", [close, ta.sma(close, 30), ta.sma(close, 30)[4]], lookahead = barmerge.lookahead_off)
+bool weeklyUp = not na(wSma) and wClose > wSma and wSma > wSmaPrev
+
+float volAvg  = ta.sma(volume, 20)
+bool  hasVol  = not na(volume) and volume > 0
+bool  volSpike = hasVol and not na(volAvg) and volume > volAvg * volMult
+
+// ---------- Logik (nur Long) ----------
+bool touchZone  = found and low <= buyHigh and high >= buyLow
+bool enterZone  = touchZone and not touchZone[1]
+bool xTrig      = ta.crossover(close, trigger)
+bool xInval     = ta.crossunder(close, inval)
+bool trigBreak  = found and not na(trigger) and xTrig
+bool invBreak   = found and not na(inval) and xInval
+
+string status = "KEINE LEVELS"
+color  stCol  = C_MUTED
+if found
+    if not na(inval) and close < inval
+        status := "BELOW INVALIDATION · KEIN KAUF"
+        stCol  := C_MUTED
+    else if not na(target) and close >= target
+        status := "TARGET REACHED"
+        stCol  := C_TEXT
+    else if not na(trigger) and trigger > buyHigh and close >= trigger
+        status := "TRIGGER HIT"
+        stCol  := C_ORANGE
+    else if close >= buyLow and close <= buyHigh
+        status := "IN BUY ZONE"
+        stCol  := C_ORANGE
+    else if close > buyHigh
+        status := str.format("{0,number,#.#} % ABOVE BUY ZONE", (close / buyHigh - 1) * 100)
+        stCol  := C_TEXT
+    else
+        status := str.format("{0,number,#.#} % BELOW BUY ZONE", (1 - close / buyLow) * 100)
+        stCol  := C_MUTED
+
+// ---------- Zeichnen ----------
+var box   zoneBox = na
+var line  trigLn  = na
+var line  invLn   = na
+var line  tgtLn   = na
+var label zoneLb  = na
+var label trigLb  = na
+var label invLb   = na
+var label tgtLb   = na
+
+f_fmt(float v) => str.tostring(v, format.mintick)
+
+f_line(line ln, float y, color c, string st, int w) =>
+    line.delete(ln)
+    line.new(math.max(0, bar_index - lookback), y, bar_index, y, xloc = xloc.bar_index, extend = extend.right, color = c, style = st, width = w)
+
+f_label(label lb, float y, string txt, color c) =>
+    label.delete(lb)
+    label.new(bar_index + 3, y, txt, xloc = xloc.bar_index, style = label.style_label_left, color = color.new(C_CARD, 0), textcolor = c, size = size.small)
+
+if barstate.islast and found
+    box.delete(zoneBox)
+    zoneBox := box.new(math.max(0, bar_index - lookback), buyHigh, bar_index, buyLow, border_color = color.new(C_ORANGE, 30), border_width = 1, bgcolor = color.new(C_ORANGE, 82), extend = extend.right)
+    zoneLb  := f_label(zoneLb, (buyHigh + buyLow) / 2, "BUY ZONE  " + f_fmt(buyLow) + " – " + f_fmt(buyHigh), C_ORANGE)
+    if not na(trigger)
+        trigLn := f_line(trigLn, trigger, C_ORANGE, line.style_dashed, 1)
+        trigLb := f_label(trigLb, trigger, "TRIGGER  " + f_fmt(trigger), C_ORANGE)
+    if not na(inval)
+        invLn := f_line(invLn, inval, C_MUTED, line.style_dotted, 1)
+        invLb := f_label(invLb, inval, "INVALIDATION  " + f_fmt(inval), C_MUTED)
+    if not na(target)
+        tgtLn := f_line(tgtLn, target, C_TEXT, line.style_solid, 1)
+        tgtLb := f_label(tgtLb, target, "TARGET  " + f_fmt(target), C_TEXT)
+
+// Marker im Chart (nur Long-Ereignisse + Warnung)
+plotshape(enterZone, "Buy Zone touched", shape.circle, location.belowbar, color.new(C_ORANGE, 0), size = size.tiny)
+plotshape(trigBreak, "Trigger break", shape.triangleup, location.belowbar, C_ORANGE, size = size.small, text = "TRIGGER", textcolor = C_ORANGE)
+plotshape(trigBreak and useVolume and volSpike, "Trigger + Volume", shape.diamond, location.abovebar, C_BLUE, size = size.tiny, text = "VOL", textcolor = C_BLUE)
+plotshape(invBreak, "Invalidation break", shape.xcross, location.abovebar, C_MUTED, size = size.small)
+
+// ---------- Status-Panel ----------
+pos = panelPos == "Oben rechts" ? position.top_right : panelPos == "Unten rechts" ? position.bottom_right : position.top_left
+var table panel = table.new(pos, 2, 6, bgcolor = C_BG, border_color = C_BORDER, border_width = 1, frame_color = C_BORDER, frame_width = 1)
+
+f_row(int r, string k, string v, color c) =>
+    table.cell(panel, 0, r, k, text_color = C_MUTED, text_size = size.small, text_halign = text.align_left)
+    table.cell(panel, 1, r, v, text_color = c, text_size = size.small, text_halign = text.align_left)
+
+if barstate.islast and showPanel
+    table.cell(panel, 0, 0, "[CL] SWING LEVELS", text_color = C_ORANGE, text_size = size.small, text_halign = text.align_left)
+    table.cell(panel, 1, 0, syminfo.ticker, text_color = C_TEXT, text_size = size.small, text_halign = text.align_left)
+    f_row(1, "STATUS", status, stCol)
+    if found
+        f_row(2, "BUY ZONE", f_fmt(buyLow) + " – " + f_fmt(buyHigh), C_ORANGE)
+        f_row(3, "TRIGGER", na(trigger) ? "–" : f_fmt(trigger), C_ORANGE)
+        f_row(4, "TARGET", na(target) ? "–" : f_fmt(target), C_TEXT)
+    else
+        f_row(2, "HINWEIS", "Keine Levels fuer " + syminfo.ticker, C_MUTED)
+    if useWeekly
+        f_row(5, "WEEKLY", na(wSma) ? "zu wenig Daten" : weeklyUp ? "UPTREND" : "KEIN UPTREND · Vorsicht", weeklyUp ? C_BLUE : C_MUTED)
+
+// ---------- Alerts ----------
+// Empfohlen: EIN Alert pro Ticker mit Bedingung "[CL] Swing Levels" -> "Any alert() function call".
+if enterZone
+    alert(syminfo.ticker + ": Buy Zone erreicht (" + f_fmt(buyLow) + " – " + f_fmt(buyHigh) + ")", alert.freq_once_per_bar)
+if trigBreak
+    alert(syminfo.ticker + ": Trigger " + f_fmt(trigger) + " per Schlusskurs gebrochen" + (useVolume and volSpike ? " · Volume-Spike" : ""), alert.freq_once_per_bar_close)
+if invBreak
+    alert(syminfo.ticker + ": unter Invalidation " + f_fmt(inval) + " geschlossen · Setup ungueltig, kein Kauf", alert.freq_once_per_bar_close)
+
+// Alternativ einzeln waehlbar:
+alertcondition(enterZone, "[CL] Buy Zone erreicht", "{{ticker}}: Buy Zone erreicht")
+alertcondition(trigBreak, "[CL] Trigger gebrochen", "{{ticker}}: Trigger gebrochen, Close {{close}}")
+alertcondition(invBreak,  "[CL] Invalidation gebrochen", "{{ticker}}: unter Invalidation, kein Kauf")
