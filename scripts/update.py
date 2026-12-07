@@ -21,6 +21,23 @@ FALLBACK = [  # used only when no Notion token is configured: symbols, no levels
     {"ticker": "Gold", "symbol": "GC=F", "asset": "Metal"},
     {"ticker": "Silver", "symbol": "SI=F", "asset": "Metal"},
 ]
+# Ticker -> Yahoo symbol when the Symbol column is left empty
+ALIAS = {"GOLD": "GC=F", "SILVER": "SI=F", "SILBER": "SI=F", "S&P 500": "^GSPC", "SP500": "^GSPC", "SPX": "^GSPC",
+         "NASDAQ": "^IXIC", "NASDAQ 100": "^NDX", "DAX": "^GDAXI", "DOW": "^DJI"}
+
+
+def auto_symbol(ticker, asset):
+    """Derive the Yahoo symbol from Ticker + Asset, so a new row only needs Ticker and Asset."""
+    t = (ticker or "").strip().upper()
+    if not t:
+        return None
+    if t in ALIAS:
+        return ALIAS[t]
+    if asset == "Crypto":
+        return t if t.endswith("-USD") else t + "-USD"
+    return t
+
+
 UA = {"User-Agent": "Mozilla/5.0 (swing-cockpit data job)"}
 
 
@@ -66,6 +83,7 @@ def read_watchlist():
                 "zl": prop(p, "Buy Zone Low"), "zh": prop(p, "Buy Zone High"), "trg": prop(p, "Confirmation (Close über)"),
                 "inv": prop(p, "Invalidation"), "t1": prop(p, "Target 1"), "t2": prop(p, "Target 2"),
                 "weekly": prop(p, "Weekly Filter OK"), "tested": prop(p, "Zone Tested"), "notes": prop(p, "Notes"),
+                "setup": prop(p, "Setup"),
             })
         if not r.get("has_more"):
             return rows
@@ -121,7 +139,12 @@ def main():
     stamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
     items = []
     for row in rows:
-        item = {k: row.get(k) for k in ("ticker", "symbol", "asset", "zl", "zh", "trg", "inv", "t1", "t2", "weekly", "notes")}
+        if not row.get("ticker"):
+            continue  # empty Notion row (e.g. just created), ignore
+        new_symbol = False
+        if not row.get("symbol"):
+            row["symbol"] = auto_symbol(row["ticker"], row.get("asset")); new_symbol = bool(row["symbol"])
+        item = {k: row.get(k) for k in ("ticker", "symbol", "asset", "zl", "zh", "trg", "inv", "t1", "t2", "weekly", "notes", "setup")}
         if not row.get("symbol"):
             item.update(error="no symbol", status="DATA MISSING"); items.append(item); continue
         try:
@@ -152,6 +175,8 @@ def main():
                      "Price Source": {"select": {"name": "Auto delayed"}},
                      "Zone Tested": {"checkbox": tested}}
             props["Volume vs Avg"] = {"number": vol_ratio}
+            if new_symbol:
+                props["Symbol"] = {"rich_text": [{"text": {"content": row["symbol"]}}]}
             try:
                 notion(f"pages/{row['id']}", {"properties": props}, method="PATCH")
             except urllib.error.HTTPError as e:
