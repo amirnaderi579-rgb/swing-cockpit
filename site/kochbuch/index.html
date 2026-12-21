@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mein Kochbuch</title>
 <meta name="claude:search" content="Eine Kochbuch-App mit proteinreichen Rezepten für Pfanne, Wok, Topf, Airfryer und Mixer. Man hakt im Vorrat an, was zu Hause ist, sieht sofort, was kochbar ist, führt einen Einkaufszettel mit Preisen und wird im Kochmodus Schritt für Schritt mit Timern geführt. Klares weißes iOS-Design mit angerichteten 3D-Szenen der Gerichte auf Pastellkacheln, drei Tagesvorschlägen zum Durchwischen, antippbaren Zeitangaben im Rezepttext, einer Timer-Pille oben wie eine Dynamic Island, Wisch-Buttons zum Bestätigen und einem Kassenzettel, ähnlich einer Rezept- und Meal-Prep-App.">
-<meta name="theme-color" content="#f2eee6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#07080b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9e9e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121315" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,7 +17,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#f2eee6,#07080b);--s1:light-dark(#fbf9f5,#111217);--s2:light-dark(#e6dfd3,#1e2026);--paper:light-dark(#fffdf8,#15161b);
@@ -349,6 +349,77 @@ details li{color:var(--mut);font-size:15px;margin:8px 0}details li b{color:var(-
 @media(min-width:900px){.dsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}.dsplit>.l{position:sticky;top:76px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active{transform:none}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* ===== Ruhig & edel: Porzellan, Graphit, ein Emaille-Blau ===== */
+:root{--bg:light-dark(#e9e9e5,#121315);--s1:light-dark(#f8f8f5,#1b1c1f);--s2:light-dark(#dcdcd6,#2b2c30);--paper:light-dark(#fbfbf8,#1b1c1f);
+--ink:light-dark(#16171a,#efefeb);--mut:light-dark(#54565b,#a7a8ad);--line:light-dark(#cfcfc8,#313237);--pri:light-dark(#16171a,#efefeb);--on:light-dark(#f8f8f5,#121315);
+--acc:light-dark(#24507d,#93b6dc);--ok:light-dark(#2f6e4a,#7cc49a);--star:var(--acc);--sh:none;--shl:light-dark(0 18px 48px #0000002a,0 18px 48px #000000b0);
+--disp:Fraunces,'New York',Georgia,serif;--eo:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.22,1,.36,1)}
+body{letter-spacing:-.005em}
+h1{font:400 clamp(34px,8.4vw,46px)/1.06 var(--disp);letter-spacing:-.02em;font-variation-settings:'opsz' 72}
+h2,.brand{font-weight:450;letter-spacing:-.015em;font-variation-settings:'opsz' 48}
+.brand{font-size:23px}
+.cc b,.gc b,.hero h2,.fig b,.stat b{font-family:var(--disp);font-weight:450;letter-spacing:-.01em}
+.fig b,.stat b{font-weight:400}
+.sync,.seg button,.srch input,.add input,.chip,.uten span,.step,.carnav button,.btn.ghost{border:1px solid var(--line)}
+.seg button[aria-pressed=true]{border-color:transparent}.seg.box{border:1px solid var(--line)}.seg.box button{border:0}
+.fig,.stat,.box,.week,.hero,.big,.gc .art,.cc .art,.tile,.rc,.stage .disc{border:1px solid var(--line);box-shadow:none}
+.btn.acc{background:var(--acc);color:var(--on)}
+.tlink{background:transparent;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.badge{background:var(--s1);border:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none;font-weight:500}
+.ico,.chip img,.empty img,.pi .ico{display:none!important}
+.chip{padding:4px 14px}
+/* Werkzeug-Symbole */
+.tool{display:grid;place-items:center;width:100%;height:100%;color:var(--ink)}
+.tool svg{width:58%;height:auto;overflow:visible}
+.tool svg *{vector-effect:non-scaling-stroke}
+.tile{background:var(--s1)!important;padding:0;width:56px;height:56px;border-radius:16px}
+.tile .tool svg{width:62%}
+.gc .art,.cc .art{background:var(--s1)!important;aspect-ratio:4/3;padding:0;display:grid}
+.gc .art .tool svg,.cc .art .tool svg{width:40%}
+.big{background:var(--s1)!important;aspect-ratio:16/10;padding:0}
+.big .tool svg{width:min(34%,170px)}
+.stage .disc{background:var(--s1)!important;width:min(48vw,210px)}
+.stage .disc .tool svg{width:50%}
+.stage .disc .tool{animation:drop .6s var(--spring) both}
+.uten span{padding:3px 12px 3px 8px;background:var(--s1)}
+.uten svg{width:22px;height:22px}
+/* Held ohne Bild: Typografie trägt */
+.hero{grid-template-columns:minmax(0,1fr) auto!important;background:var(--s1)!important;color:var(--ink)!important;align-items:start;border-radius:28px;padding:22px 22px 22px!important}
+.hero .tool{position:static!important;width:64px!important;height:64px!important;border:1px solid var(--line);border-radius:20px;justify-self:end;grid-row:1;grid-column:2}
+.hero .tool svg{width:62%}
+.hero .txt{padding-top:0!important;grid-column:1;grid-row:1}
+.hero h2{font-size:clamp(27px,7vw,36px);line-height:1.08;margin:8px 0 10px}
+.hero small{font-weight:500;opacity:1;color:var(--mut)}
+.hero p{opacity:1;color:var(--mut)}
+.hero .n{position:static;opacity:1;color:var(--mut);font-weight:500}
+.dots i.on{background:var(--ink)}
+@media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr) auto!important}}
+.rc{background:var(--paper)}
+.wb .col{background:var(--s2)}
+/* Karten: Text zuerst, Symbol klein */
+.gc{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:14px 14px 15px}
+.gc .art{display:flex!important;align-items:center;gap:8px;aspect-ratio:auto!important;height:auto;background:none!important;border:0!important;border-radius:0;padding:0 34px 0 0!important;position:static}
+.gc .art .tool,.cc .art .tool{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:12px}
+.gc .art .tool svg,.cc .art .tool svg{width:64%}
+.gc .badge{position:static;order:2;padding:3px 9px;font-size:12px}
+.gc b{margin-top:14px;font-size:17px;line-height:1.22}
+.gc .save{top:10px;right:8px}
+.cc{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:14px;width:min(64%,250px)}
+.cc .art{display:block!important;aspect-ratio:auto!important;background:none!important;border:0!important;padding:0!important}
+.cc b{margin-top:14px}
+.grid{gap:12px}
+.big{aspect-ratio:auto!important;height:120px}
+.big .tool svg{width:72px}
+.hero{display:block!important;padding:22px!important}
+.hero .tool{position:absolute!important;top:20px;right:20px}
+.hero .txt>small,.hero h2{margin-right:76px}
+.hero .n{display:none}
+.acts{flex-wrap:nowrap}
+.gc>button.open{display:flex!important;flex-direction:column;align-items:flex-start}
+.gc .art{display:contents!important}
+.gc b{order:1}.gc small{order:2}
+.gc .badge{order:3;margin-top:10px;position:static}
 </style>
 </head>
 <body>
@@ -396,7 +467,7 @@ const MINUS=sv('<path d="M5 12h14"/>',20,2.2);
 const COPY=sv('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',20);
 const CHEV=sv('<path d="M9 5l7 7-7 7"/>',18,2.2);
 const MARK=on=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>`;
-const STAR=(on,z=30)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="${on?'#ffb400':'none'}" stroke="${on?'#ffb400':'currentColor'}" stroke-opacity="${on?1:.3}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const STAR=(on,z=30)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" style="fill:${on?'var(--acc)':'none'};stroke:${on?'var(--acc)':'currentColor'}" stroke-opacity="${on?1:.3}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 
 /* ---------- Bilder (Microsoft Fluent Emoji, MIT) ---------- */
 const IMG=n=>'img/'+n+'.webp';
@@ -416,11 +487,27 @@ const GEN=new Set(['salt','jar','package','herb','seedling','garlic','ginger_roo
 const SMC=[[/banane/,'#e8c27a'],[/beere/,'#8b4a8c'],[/erdbeer/,'#ec7f93'],[/mango/,'#f5ad3d'],[/schoko|kakao/,'#8a573f'],[/grün|spinat/,'#93bf5c']];
 const im=(n,c)=>`<img class="${c}" src="${IMG(n)}" alt="" decoding="async" loading="lazy" width="256" height="256">`;
 function garn(L,skip,n){const out=[];for(const x of L){if(!x||x.opt)continue;const g=IIMG[x.id];if(!g||GEN.has(g)||skip.includes(g)||out.includes(g))continue;out.push(g);if(out.length===n)break}return out}
-function pic(r,mini){if(!r)return `<span class="dish v">${im('fork_and_knife_with_plate','dm')}</span>`;const n=String(r.name||'').toLowerCase(),mc=mini?' mini':'';
- if(r.cat==='Smoothie'){const c=(SMC.find(([re])=>re.test(n))||[0,'#e9a3b6'])[1],g=garn(r.ing||[],[],2);
-  return `<span class="dish sm${mc}" style="--sc:${c}"><span class="straw"></span><span class="glass"><span class="liq"></span></span>${g[0]?im(g[0],'g g1'):''}${g[1]?im(g[1],'g g2'):''}</span>`}
- const m=DISH[r.id]||pics(r)[0],v=VESSEL.has(m),g=garn(r.ing||[],[m],3);
- return `<span class="dish${v?' v':''}${mc}"><span class="plate"></span>${im(m,'dm')}${g.map((x,i)=>im(x,'g g'+(i+1))).join('')}</span>`}
+/* ---------- Werkzeug-Symbole (eine Linie, ein Strich) ---------- */
+const TP={
+ mixer:'<path d="M15 9h18l-2.4 22H17.4z"/><path d="M13 9h22"/><path d="M32.6 13H36a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-4.4"/><path d="M19.5 25.5l4.5-2 4.5 2"/><path d="M24 23.5V19"/><rect x="13" y="31" width="22" height="11" rx="3"/><circle cx="24" cy="36.5" r="1.6"/>',
+ airfryer:'<rect x="10" y="5" width="28" height="38" rx="9"/><circle cx="24" cy="13.5" r="3"/><rect x="15" y="21" width="18" height="15" rx="3.5"/><path d="M20.5 28.5h7"/><path d="M15 43v1.5M33 43v1.5"/>',
+ pfanne:'<path d="M5 22h26v3.5A8.5 8.5 0 0 1 22.5 34h-9A8.5 8.5 0 0 1 5 25.5z"/><path d="M31 23.5h4"/><rect x="35" y="21.8" width="9" height="3.4" rx="1.7"/><path d="M12 17c0-2 2-2 2-4M18 17c0-2 2-2 2-4M24 17c0-2 2-2 2-4"/>',
+ wok:'<path d="M6 20h32a16 12 0 0 1-32 0z"/><path d="M38 21.5l7-4"/><path d="M6 20c-2.4 0-3.4 1.6-3 3"/><path d="M19 32.5h6"/><path d="M14 15c0-2 2-2 2-4M22 15c0-2 2-2 2-4M30 15c0-2 2-2 2-4"/>',
+ topf:'<path d="M10 20h28v14a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path d="M8 20h32"/><path d="M11.5 20c0-4 5.5-6.5 12.5-6.5S36.5 16 36.5 20"/><path d="M22 13.5V11h4v2.5"/><path d="M10 24H6M38 24h4"/>',
+ messer:'<rect x="5" y="31" width="38" height="10" rx="3"/><path d="M11 25.5h22.5c3.6 0 6-2.4 6-5.5H11z"/><path d="M11 22.8H5"/>',
+ teller:'<circle cx="24" cy="25" r="13"/><circle cx="24" cy="25" r="8.5"/><path d="M5 11v6.5a2 2 0 0 0 4 0V11M7 19.5V40"/><path d="M43 11c-2.4 2.6-2.4 9 0 11v18"/>',
+ ofen:'<rect x="7" y="7" width="34" height="34" rx="5"/><path d="M7 15h34"/><circle cx="13" cy="11" r="1.2"/><circle cx="18" cy="11" r="1.2"/><rect x="12" y="20" width="24" height="15" rx="2.5"/><path d="M18 24h12"/>'};
+const TOOL=k=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TP[k]||TP.teller}</svg>`;
+const TNAME={mixer:'Mixer',airfryer:'Airfryer',pfanne:'Pfanne',wok:'Wok',topf:'Topf',messer:'Messer',teller:'Teller',ofen:'Ofen'};
+function devKey(d){const s=String(d||'').toLowerCase();return /airfryer|heißluft/.test(s)?'airfryer':/wok/.test(s)?'wok':/topf/.test(s)?'topf':/pfanne/.test(s)?'pfanne':/mixer|smoothie/.test(s)?'mixer':/ofen/.test(s)?'ofen':'teller'}
+const TPRI=['airfryer','wok','pfanne','topf','ofen','mixer'];
+function mainTool(r){if(!r)return 'teller';if(r.cat==='Smoothie')return 'mixer';const n=String(r.name||'').toLowerCase();for(const k of ['airfryer','wok','pfanne','topf'])if(n.includes(k))return k;const ks=(r.dev||[]).map(devKey);return TPRI.find(k=>ks.includes(k))||'teller'}
+function stepTool(t,r){const s=String(t||'').toLowerCase();
+ if(r&&r.cat==='Smoothie')return /schneid|würfel/.test(s)?'messer':'mixer';
+ if(/airfryer/.test(s))return 'airfryer';if(/\bwok/.test(s))return 'wok';if(/\btopf|aufkoch|kochen\b|köcheln/.test(s))return 'topf';
+ if(/pfanne|brat|anbrat|röst|schwenk/.test(s))return 'pfanne';if(/schneid|würfel|hack|reib|teil/.test(s))return 'messer';
+ if(/servier|anricht|teller|genieß/.test(s))return 'teller';return mainTool(r)}
+function pic(r,mini){const k=mainTool(r);return `<span class="tool" data-tool="${k}" title="${TNAME[k]}">${TOOL(k)}</span>`}
 const DEVIMG={pfanne:'cooking',topf:'pot_of_food',wok:'steaming_bowl',airfryer:'fire',mixer:'cup_with_straw','smoothie-maker':'cup_with_straw'};
 const devImg=d=>DEVIMG[String(d).toLowerCase()]||'fork_and_knife_with_plate';
 const ico=id=>`<span class="ico"><img src="${IMG(iimg(id))}" alt="" loading="lazy" decoding="async" width="256" height="256"></span>`;
@@ -580,7 +667,7 @@ function vRezept(){const r=rec(S.rid);if(!r){if(!R.length)return top()+loading()
  <p class="kick">${esc(r.cat)}${cookCount(r.id)?' · '+cookCount(r.id)+'× gekocht':''}</p>
  <h1 style="margin-top:4px">${esc(r.name)}</h1>
  ${starRow(r.id)}
- ${(r.dev||[]).length?`<div class="uten" aria-label="Utensilien">${(r.dev||[]).map(d=>`<span><img src="${IMG(devImg(d))}" alt="" width="256" height="256">${esc(d)}</span>`).join('')}</div>`:''}
+ ${(r.dev||[]).length?`<div class="uten" aria-label="Utensilien">${(r.dev||[]).map(d=>`<span>${TOOL(devKey(d))}${esc(d)}</span>`).join('')}</div>`:''}
  <div class="stats"><div class="stat"><small>Zeit</small><b>${esc(r.min)} <span>Min.</span></b></div><div class="stat"><small>Protein</small><b>${esc(r.prot)} <span>g</span></b></div><div class="stat"><small>Kalorien</small><b>${esc(r.kcal)}</b></div><div class="stat"><small>Kosten</small><b>${r.cost?eur(r.cost*p).replace('\u00a0€','')+' <span>€</span>':'–'}</b></div></div>
  ${macros(r)}
  <p class="note">Nährwerte pro Portion ohne optionale Zutaten. Kosten ${p>1?'für '+p+' Portionen':'pro Portion'}, nach deinen REWE-Preisen, sonst Richtwerte.</p>
@@ -602,7 +689,7 @@ function vCook(){const r=rec(S.cook&&S.cook.rid);if(!r){if(!R.length)return load
   ${m.length?`<div class="warn">Laut Vorrat fehlt noch: ${m.map(x=>esc(nm(x.id))).join(', ')}.</div>`:''}
   <div class="dock"><div class="in"><button class="btn" id="bNext">Los geht's ${ARR}</button></div></div>`}
  const s=L[i],last=i===L.length-1,run=S.timers.find(t=>t.key===r.id+':'+i),si=sIng(r,i);
- return head+`<div class="stage" data-t="${tk(r)}"><span class="disc">${(()=>{const tool=stepPic(s.t,r),g=garn(si,[tool],3);return `<span class="dish v" data-k="${i}">${im(tool,'dm')}${g.map((x,j)=>im(x,'g g'+(j+1))).join('')}</span>`})()}</span></div>
+ return head+`<div class="stage" data-t="${tk(r)}"><span class="disc"><span class="tool" data-k="${i}">${TOOL(stepTool(s.t,r))}</span></span></div>
   <p class="stxt" id="stxt" aria-live="polite">${tlinks(stx(s.t,S.por),i)}</p>
   ${si.length?`<div class="chips">${si.map(x=>`<span class="chip"><img src="${IMG(iimg(x.id))}" alt="" width="256" height="256">${esc(nm(x.id))} <span>${esc(amt(x,S.por))}</span></span>`).join('')}</div>`:''}
   ${s.s?(run?`<button class="tbig" disabled>${CLOCK} Timer läuft oben</button>`:`<button class="tbig" id="bTimer">${CLOCK} Timer ${fmtT(s.s)} starten</button>`):''}
@@ -662,7 +749,7 @@ function render(){badges();document.body.classList.toggle('cook',!!(S.cook||S.em
 function enter(main){[...main.children].slice(0,9).forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)',delay:i*35,fill:'backwards'}));
  main.querySelectorAll('.ring circle+circle').forEach(c=>{const o=c.getAttribute('stroke-dashoffset'),a=c.getAttribute('stroke-dasharray');c.animate([{strokeDashoffset:a},{strokeDashoffset:o}],{duration:1200,easing:'cubic-bezier(.16,1,.3,1)',delay:200,fill:'backwards'})});
  main.querySelectorAll('.wb .col').forEach((b,i)=>b.animate([{transform:'scaleY(0)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.34,1.56,.64,1)',delay:250+i*45,fill:'backwards'}));
- main.querySelectorAll('.hero .dish,.big .dish').forEach(p=>p.animate([{transform:'scale(.8) rotate(-6deg)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:'cubic-bezier(.34,1.56,.64,1)',delay:80,fill:'backwards'}));
+ main.querySelectorAll('.hero .tool,.big .tool').forEach(p=>p.animate([{transform:'scale(.8) rotate(-6deg)',opacity:0},{transform:'none',opacity:1}],{duration:800,easing:'cubic-bezier(.34,1.56,.64,1)',delay:80,fill:'backwards'}));
  main.querySelectorAll('.grid .gc').forEach((c,i)=>i<12&&c.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)',delay:120+i*30,fill:'backwards'}))}
 function inds(fresh){document.querySelectorAll('[data-seg]').forEach(s=>{const a=s.querySelector('button[aria-pressed="true"]'),i=s.querySelector('.ind');if(!i)return;
  if(!a){i.style.opacity=0;return}i.style.opacity=1;
@@ -673,7 +760,7 @@ addEventListener('resize',()=>inds(false));
 /* Parallax im Karussell und Titel in der Leiste */
 function trioDots(){const t=$('trio'),D=$('tdots');if(!t||!D||t.dataset.on)return;t.dataset.on='1';t.addEventListener('scroll',()=>{const k=Math.round(t.scrollLeft/Math.max(1,t.clientWidth));[...D.children].forEach((x,i)=>x.classList.toggle('on',i===k))},{passive:true})}
 function parallax(){trioDots();const c=$('car');if(!c||mq.matches||c.dataset.px)return;c.dataset.px='1';let raf=0;
- const f=()=>{raf=0;const w=c.clientWidth;c.querySelectorAll('.cc').forEach(el=>{const r=el.getBoundingClientRect(),cr=c.getBoundingClientRect(),d=(r.left+r.width/2-(cr.left+w/2))/w;const p=el.querySelector('.dish');if(p)p.style.transform=`translateX(${(-d*26).toFixed(1)}px) rotate(${(-d*6).toFixed(2)}deg)`})};
+ const f=()=>{raf=0;const w=c.clientWidth;c.querySelectorAll('.cc').forEach(el=>{const r=el.getBoundingClientRect(),cr=c.getBoundingClientRect(),d=(r.left+r.width/2-(cr.left+w/2))/w;const p=null;if(p)p.style.transform=`translateX(${(-d*26).toFixed(1)}px) rotate(${(-d*6).toFixed(2)}deg)`})};
  c.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(f)},{passive:true});f()}
 addEventListener('scroll',()=>{const b=$('dbar');if(b)b.style.setProperty('--bt',Math.min(1,Math.max(0,(scrollY-200)/80)))},{passive:true});
 
@@ -782,7 +869,7 @@ document.addEventListener('pointercancel',()=>{cs=null});
 
 /* kleine Feier */
 function celebrate(){if(mq.matches)return;const c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c);
- const d=Math.min(2,devicePixelRatio||1),W=c.width=innerWidth*d,H=c.height=innerHeight*d,x=c.getContext('2d'),CL=['#ff5a36','#ff8a6b','#ffc2b0','#16130f','#d9d0c1'];
+ const d=Math.min(2,devicePixelRatio||1),W=c.width=innerWidth*d,H=c.height=innerHeight*d,x=c.getContext('2d'),CL=['#24507d','#93b6dc','#16171a','#cfcfc8','#f8f8f5'];
  const P=Array.from({length:90},()=>({x:W/2,y:H*.62,vx:(Math.random()-.5)*16*d,vy:(-Math.random()*16-8)*d,r:Math.random()*3,vr:(Math.random()-.5)*.3,s:(5+Math.random()*5)*d,c:CL[Math.random()*CL.length|0]}));
  const t0=performance.now();(function f(t){const k=(t-t0)/1700;x.clearRect(0,0,W,H);
   for(const p of P){p.vy+=.45*d;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.globalAlpha=Math.max(0,1-k);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}

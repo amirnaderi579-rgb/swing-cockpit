@@ -1,5 +1,5 @@
 /* Offline-Cache: die App startet auch ohne Netz. Bei Netz wird im Hintergrund aktualisiert. */
-const CACHE = 'kochbuch-v3';
+const CACHE = 'kochbuch-v4';
 const CORE = ['./', 'index.html', 'local-db.js', 'morphdom.min.js', 'data.json', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
